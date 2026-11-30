@@ -1,15 +1,15 @@
 /* 标注编辑器：固定深色工作台 + 磨砂玻璃工具栏。 */
 
 :root {
-  --editor-bg: #141312;
+  --editor-bg: #19191c;
   --editor-border: rgba(255, 255, 255, 0.07);
-  --glass-bg: rgba(31, 30, 28, 0.72);
+  --glass-bg: rgba(38, 38, 42, 0.72);
   --glass-border: rgba(255, 255, 255, 0.12);
   --tool-icon: rgba(255, 255, 255, 0.86);
   --hint: rgba(255, 255, 255, 0.45);
-  --accent: #e8551f;
-  --accent-hover: #d4470f;
-  --accent-soft: rgba(232, 85, 31, 0.16);
+  --accent: #007aff;
+  --accent-hover: #005bc5;
+  --accent-soft: rgba(0, 122, 255, 0.16);
 }
 
 html,
@@ -105,7 +105,7 @@ body {
 
 .tool.selected {
   background: var(--accent-soft);
-  color: #ff7a45;
+  color: #409cff;
 }
 
 .icon-btn:disabled {
@@ -175,7 +175,7 @@ body {
 }
 
 .width.selected {
-  background: rgba(232, 85, 31, 0.26);
+  background: rgba(0, 122, 255, 0.26);
 }
 
 .width .dot {
@@ -242,7 +242,7 @@ body {
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.02em;
-  box-shadow: 0 2px 10px rgba(232, 85, 31, 0.3);
+  box-shadow: 0 2px 10px rgba(0, 122, 255, 0.3);
   transition: background 0.12s ease, transform 0.08s ease;
 }
 
@@ -341,7 +341,7 @@ body {
   height: 16px;
   border-radius: 50%;
   border: 2px solid rgba(255, 255, 255, 0.22);
-  border-top-color: #e8551f;
+  border-top-color: #007aff;
   animation: spin 0.7s linear infinite;
 }
 

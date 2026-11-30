@@ -17,8 +17,8 @@ enum AnnotationEditorOutcome {
 
 /// 标注工作台的固定配色（不随系统浅色 / 深色变化）。
 private enum AnnotationEditorColors {
-    /// 工作台底色 #141312
-    static let background = NSColor(srgbRed: 0x14 / 255, green: 0x13 / 255, blue: 0x12 / 255, alpha: 1)
+    /// 工作台底色 #19191C
+    static let background = NSColor(srgbRed: 0x19 / 255, green: 0x19 / 255, blue: 0x1C / 255, alpha: 1)
     static let backgroundBorder = NSColor.white.withAlphaComponent(0.07)
     static let separator = NSColor.white.withAlphaComponent(0.12)
     static let border = NSColor.white.withAlphaComponent(0.12)

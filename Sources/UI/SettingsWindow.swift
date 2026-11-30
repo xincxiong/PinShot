@@ -27,7 +27,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
 
     // MARK: 骨架
     private let rootView = SettingsRootView(frame: .zero)
-    private let sidebarView = NSView()
+    private let sidebarView = NSVisualEffectView()
     private let contentHost = NSView()
     private var paneViews: [Pane: NSView] = [:]
     private var paneScrollViews: [Pane: NSScrollView] = [:]
@@ -210,6 +210,8 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         rootView.widthAnchor.constraint(equalToConstant: PSTheme.settingsWindowSize.width).isActive = true
         rootView.heightAnchor.constraint(equalToConstant: PSTheme.settingsWindowSize.height).isActive = true
 
+        sidebarView.material = .sidebar
+        sidebarView.blendingMode = .withinWindow
         sidebarView.translatesAutoresizingMaskIntoConstraints = false
         contentHost.translatesAutoresizingMaskIntoConstraints = false
         rootView.addSubview(sidebarView)
@@ -385,7 +387,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
 
     // MARK: 卡片 / 行 helper
 
-    private func makeCard(title: (symbol: String, text: String), emphasized: Bool = false, rows: [NSView]) -> PinCardView {
+    private func makeCard(title: (symbol: String, text: String), emphasized: Bool = false, rows: [NSView]) -> NSView {
         let card = PSTheme.makeCard()
         card.translatesAutoresizingMaskIntoConstraints = false
 
@@ -395,23 +397,8 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         body.spacing = 0
         body.translatesAutoresizingMaskIntoConstraints = false
 
-        let headerHeight: CGFloat = 39
         let cardInset: CGFloat = 4
-        card.accentHeaderHeight = emphasized ? headerHeight + cardInset : 0
-        let header = NSView()
-        header.translatesAutoresizingMaskIntoConstraints = false
         let titleView = PSTheme.cardTitle(symbol: title.symbol, title: title.text, emphasized: emphasized)
-        header.addSubview(titleView)
-        body.addArrangedSubview(header)
-        NSLayoutConstraint.activate([
-            titleView.leadingAnchor.constraint(equalTo: header.leadingAnchor),
-            titleView.trailingAnchor.constraint(lessThanOrEqualTo: header.trailingAnchor),
-            titleView.centerYAnchor.constraint(equalTo: header.centerYAnchor),
-            header.heightAnchor.constraint(equalToConstant: headerHeight),
-            header.widthAnchor.constraint(equalTo: body.widthAnchor)
-        ])
-        addSeparator(to: body)
-
         for (index, row) in rows.enumerated() {
             if index > 0 { addSeparator(to: body) }
             body.addArrangedSubview(row)
@@ -425,7 +412,13 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
             body.topAnchor.constraint(equalTo: card.topAnchor, constant: cardInset),
             body.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -cardInset)
         ])
-        return card
+        let group = NSStackView(views: [titleView, card])
+        group.orientation = .vertical
+        group.alignment = .leading
+        group.spacing = 8
+        group.translatesAutoresizingMaskIntoConstraints = false
+        card.widthAnchor.constraint(equalTo: group.widthAnchor).isActive = true
+        return group
     }
 
     private func addSeparator(to stack: NSStackView) {
@@ -503,41 +496,20 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     }
 
     private func makeCaptureWorkflow() -> NSView {
-        let title = PSTheme.label("截图流程", font: PSTheme.text(13, weight: .semibold), color: PSTheme.textPrimary)
-        let tiles = horizontalStack([
-            makeWorkflowTile(symbol: "viewfinder", title: "框选区域", subtitle: "拖动框选，Esc 取消"),
-            makeWorkflowTile(symbol: "pencil", title: "添加标注", subtitle: "用箭头、矩形或高亮标记"),
-            makeWorkflowTile(symbol: "return", title: "确认结果", subtitle: "按 Enter 贴图或复制")
-        ])
-        tiles.distribution = .fillEqually
-        let workflow = NSStackView(views: [title, tiles])
-        workflow.orientation = .vertical
-        workflow.alignment = .leading
-        workflow.spacing = 9
-        workflow.translatesAutoresizingMaskIntoConstraints = false
-        tiles.widthAnchor.constraint(equalTo: workflow.widthAnchor).isActive = true
-        return workflow
-    }
-
-    private func makeWorkflowTile(symbol: String, title: String, subtitle: String) -> NSView {
-        let tile = PSTheme.makeCard()
-        tile.cornerRadius = 10
-        tile.translatesAutoresizingMaskIntoConstraints = false
-        let icon = PSTheme.makeIconBadge(symbol: symbol, tint: PSTheme.accentText, size: 27)
-        let text = NSStackView(views: [icon, PSTheme.rowTitle(title), PSTheme.rowSubtitle(subtitle)])
-        text.orientation = .vertical
-        text.alignment = .leading
-        text.spacing = 3
-        text.setCustomSpacing(7, after: icon)
-        text.translatesAutoresizingMaskIntoConstraints = false
-        tile.addSubview(text)
-        NSLayoutConstraint.activate([
-            text.leadingAnchor.constraint(equalTo: tile.leadingAnchor, constant: 12),
-            text.trailingAnchor.constraint(lessThanOrEqualTo: tile.trailingAnchor, constant: -12),
-            text.topAnchor.constraint(equalTo: tile.topAnchor, constant: 12),
-            text.bottomAnchor.constraint(equalTo: tile.bottomAnchor, constant: -12)
-        ])
-        return tile
+        let steps = [
+            ("viewfinder", "框选区域", "拖动框选，Esc 取消"),
+            ("pencil", "添加标注", "用箭头、矩形或高亮标记"),
+            ("return", "确认结果", "按 Enter 贴图或复制")
+        ]
+        let rows = steps.map { symbol, title, hint in
+            let row = horizontalStack([
+                PSTheme.makeIconBadge(symbol: symbol, tint: PSTheme.accentText, size: 26),
+                PSTheme.rowTitle(title), NSView(), PSTheme.rowSubtitle(hint)
+            ])
+            row.heightAnchor.constraint(equalToConstant: 42).isActive = true
+            return row
+        }
+        return makeCard(title: ("list.bullet", "截图流程"), rows: rows)
     }
 
     private func pinCards() -> [NSView] {
@@ -1137,16 +1109,16 @@ private final class PinPreviewSurface: NSView {
         if showsShadow {
             context.setShadow(offset: CGSize(width: 0, height: -2), blur: 5, color: NSColor.black.withAlphaComponent(0.28).cgColor)
         }
-        PSTheme.hex(0x2D2925).setFill()
+        PSTheme.hex(0x24252B).setFill()
         pin.fill()
         context.setShadow(offset: .zero, blur: 0, color: nil)
 
         context.saveGState()
         pin.addClip()
-        PSTheme.hex(0x45413A).setFill()
+        PSTheme.hex(0x40424D).setFill()
         NSRect(x: rect.minX, y: rect.maxY - 10, width: rect.width, height: 10).fill()
         let lines: [(offset: CGFloat, width: CGFloat, color: UInt32)] = [
-            (18, 39, 0x8D8174), (25, 51, 0xFF9369), (32, 23, 0x8D8174)
+            (18, 39, 0x9598A8), (25, 51, 0x83BEFF), (32, 23, 0x9598A8)
         ]
         for (offset, width, color) in lines {
             PSTheme.hex(color).setFill()
@@ -1156,7 +1128,7 @@ private final class PinPreviewSurface: NSView {
         context.restoreGState()
 
         if showsBorder {
-            PSTheme.hex(0x86796A).setStroke()
+            PSTheme.hex(0x747887).setStroke()
             pin.stroke()
         }
         context.endTransparencyLayer()
@@ -1389,19 +1361,26 @@ private final class SidebarNavButton: NSButton {
         if isSelected {
             PSTheme.accentSoft.setFill()
             NSBezierPath(roundedRect: bounds, xRadius: 9, yRadius: 9).fill()
-            PSTheme.accent.setFill()
-            let marker = NSRect(x: 0, y: (bounds.height - 18) / 2, width: 3, height: 18)
-            NSBezierPath(roundedRect: marker, xRadius: 1.5, yRadius: 1.5).fill()
         } else if isHovering {
             PSTheme.hoverFill.setFill()
             NSBezierPath(roundedRect: bounds, xRadius: 9, yRadius: 9).fill()
         }
 
         let tint: NSColor = isSelected ? PSTheme.accentText : (isHovering ? PSTheme.textPrimary : PSTheme.textSecondary)
-        if let image = Self.symbolImage(symbolName, color: tint) {
+        let badgeColor: NSColor
+        switch pane {
+        case .capture: badgeColor = .systemBlue
+        case .pin: badgeColor = .systemIndigo
+        case .launch: badgeColor = .systemGreen
+        case .about: badgeColor = .systemGray
+        }
+        let badge = NSRect(x: 9, y: (bounds.height - 23) / 2, width: 23, height: 23)
+        badgeColor.setFill()
+        NSBezierPath(roundedRect: badge, xRadius: 6, yRadius: 6).fill()
+        if let image = Self.symbolImage(symbolName, color: .white) {
             let imageSize = image.size
             let iconRect = NSRect(
-                x: 12,
+                x: badge.midX - imageSize.width / 2,
                 y: (bounds.height - imageSize.height) / 2,
                 width: imageSize.width,
                 height: imageSize.height
@@ -1415,7 +1394,7 @@ private final class SidebarNavButton: NSButton {
         ]
         let textSize = (titleText as NSString).size(withAttributes: attributes)
         (titleText as NSString).draw(
-            at: NSPoint(x: 38, y: (bounds.height - textSize.height) / 2),
+            at: NSPoint(x: 42, y: (bounds.height - textSize.height) / 2),
             withAttributes: attributes
         )
     }

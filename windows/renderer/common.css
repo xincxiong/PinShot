@@ -1,26 +1,26 @@
 /* PinShot 共用设计变量与基础样式。
  * 视觉规范来自 macOS 版 Sources/UI/Theme.swift：
- * 暖石墨、纸白、信号橙；大圆角、细描边、无重边框。 */
+ * 冷灰分组背景、白色表面、系统蓝；大圆角、细描边、无重边框。 */
 
 :root {
   color-scheme: light dark;
 
-  --content-bg: #f4f3f0;
-  --sidebar-bg: #eceae5;
-  --card-bg: #fcfbf9;
-  --card-border: #e4e1da;
-  --separator: #edeae4;
+  --content-bg: #f5f5f7;
+  --sidebar-bg: #e9ecf3;
+  --card-bg: #ffffff;
+  --card-border: #dee0e6;
+  --separator: #e5e5ea;
 
-  --text-primary: #1d1b18;
-  --text-secondary: #75716a;
-  --text-tertiary: #99948b;
+  --text-primary: #1d1d1f;
+  --text-secondary: #60616b;
+  --text-tertiary: #686975;
 
-  --accent: #e8551f;
-  --accent-hover: #d4470f;
-  --accent-soft: rgba(232, 85, 31, 0.12);
+  --accent: #007aff;
+  --accent-hover: #005bc5;
+  --accent-soft: rgba(0, 122, 255, 0.12);
 
-  --keycap-bg: #f0ede7;
-  --keycap-border: #ddd8cf;
+  --keycap-bg: #f4f5f8;
+  --keycap-border: #dadbe1;
 
   --success: #2c9a62;
   --danger: #d2453f;
@@ -38,22 +38,22 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --content-bg: #171614;
-    --sidebar-bg: #201e1b;
-    --card-bg: #24221e;
-    --card-border: #36322c;
-    --separator: #302c27;
+    --content-bg: #1c1c1e;
+    --sidebar-bg: #25262b;
+    --card-bg: #2c2c2e;
+    --card-border: #404047;
+    --separator: #3a3a3c;
 
-    --text-primary: #f2efe9;
-    --text-secondary: #a9a297;
-    --text-tertiary: #7e776c;
+    --text-primary: #f5f5f7;
+    --text-secondary: #b8b8c0;
+    --text-tertiary: #a8a8b2;
 
-    --accent: #ff7a45;
-    --accent-hover: #ff8f62;
-    --accent-soft: rgba(255, 122, 69, 0.16);
+    --accent: #409cff;
+    --accent-hover: #73b3ff;
+    --accent-soft: rgba(64, 156, 255, 0.16);
 
-    --keycap-bg: #2b2823;
-    --keycap-border: #3c3730;
+    --keycap-bg: #37373c;
+    --keycap-border: #49494e;
 
     --hover-fill: rgba(255, 255, 255, 0.08);
     --pressed-fill: rgba(255, 255, 255, 0.13);

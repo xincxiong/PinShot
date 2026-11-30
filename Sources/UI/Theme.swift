@@ -2,7 +2,7 @@ import AppKit
 
 /// PinShot 设计系统：颜色、字体、尺寸、常用组件。
 ///
-/// 视觉方向：暖石墨中性色 + 信号橙（取自 App 图标里的图钉），
+/// 视觉方向：冷灰分组表单、系统蓝与语义化文字颜色，
 /// 大圆角卡片、无重边框、等宽快捷键键帽、圆体标题。
 /// 所有动态颜色都会随系统浅色 / 深色自动切换。
 @MainActor
@@ -10,26 +10,26 @@ enum PSTheme {
 
     // MARK: - 调色板（动态：浅色 / 深色）
 
-    static let contentBackground = dynamic(light: hex(0xF4F3F0), dark: hex(0x171614))
-    static let sidebarBackground = dynamic(light: hex(0xECEAE5), dark: hex(0x201E1B))
-    static let cardBackground = dynamic(light: hex(0xFCFBF9), dark: hex(0x24221E))
-    static let cardBorder = dynamic(light: hex(0xE4E1DA), dark: hex(0x36322C))
-    static let separator = dynamic(light: hex(0xEDEAE4), dark: hex(0x302C27))
+    static let contentBackground = dynamic(light: hex(0xF5F5F7), dark: hex(0x1C1C1E))
+    static let sidebarBackground = dynamic(light: hex(0xE9ECF3), dark: hex(0x25262B))
+    static let cardBackground = dynamic(light: hex(0xFFFFFF), dark: hex(0x2C2C2E))
+    static let cardBorder = dynamic(light: hex(0xDEE0E6), dark: hex(0x404047))
+    static let separator = dynamic(light: hex(0xE5E5EA), dark: hex(0x3A3A3C))
 
-    static let textPrimary = dynamic(light: hex(0x1D1B18), dark: hex(0xF2EFE9))
-    static let textSecondary = dynamic(light: hex(0x6C675F), dark: hex(0xB0A99F))
-    static let textTertiary = dynamic(light: hex(0x99948B), dark: hex(0x7E776C))
+    static let textPrimary = dynamic(light: hex(0x1D1D1F), dark: hex(0xF5F5F7))
+    static let textSecondary = dynamic(light: hex(0x60616B), dark: hex(0xB8B8C0))
+    static let textTertiary = dynamic(light: hex(0x686975), dark: hex(0xA8A8B2))
 
-    /// 信号橙：选中态、主按钮、强调数字
-    static let accent = dynamic(light: hex(0xE8551F), dark: hex(0xFF7A45))
-    static let accentText = dynamic(light: hex(0xAA3912), dark: hex(0xFF9369))
-    /// 主按钮填充：两种外观下都用同一深橙，保证白字对比度
-    static let accentFill = hex(0xBA4216)
-    static let accentFillHover = hex(0xA73912)
-    static let accentSoft = dynamic(light: hex(0xE8551F).withAlphaComponent(0.12), dark: hex(0xFF7A45).withAlphaComponent(0.16))
+    /// 系统蓝：选中态、主按钮、强调数字
+    static let accent = dynamic(light: hex(0x007AFF), dark: hex(0x409CFF))
+    static let accentText = dynamic(light: hex(0x005BC5), dark: hex(0x83BEFF))
+    /// 主按钮填充：两种外观下都用同一深蓝，保证白字对比度
+    static let accentFill = hex(0x0068D9)
+    static let accentFillHover = hex(0x0056BC)
+    static let accentSoft = dynamic(light: hex(0x007AFF).withAlphaComponent(0.12), dark: hex(0x409CFF).withAlphaComponent(0.16))
 
-    static let keycapBackground = dynamic(light: hex(0xF0EDE7), dark: hex(0x2B2823))
-    static let keycapBorder = dynamic(light: hex(0xDDD8CF), dark: hex(0x3C3730))
+    static let keycapBackground = dynamic(light: hex(0xF4F5F8), dark: hex(0x37373C))
+    static let keycapBorder = dynamic(light: hex(0xDADBE1), dark: hex(0x49494E))
 
     static let success = dynamic(light: hex(0x2C9A62), dark: hex(0x4CC38A))
     static let danger = dynamic(light: hex(0xD2453F), dark: hex(0xFF6B62))
@@ -40,12 +40,8 @@ enum PSTheme {
 
     // MARK: - 字体
 
-    /// 圆体标题（macOS 系统 SF Rounded）
     static func display(_ size: CGFloat, weight: NSFont.Weight = .semibold) -> NSFont {
-        let base = NSFont.systemFont(ofSize: size, weight: weight)
-        guard let descriptor = base.fontDescriptor.withDesign(.rounded),
-              let font = NSFont(descriptor: descriptor, size: size) else { return base }
-        return font
+        NSFont.systemFont(ofSize: size, weight: weight)
     }
 
     static func text(_ size: CGFloat, weight: NSFont.Weight = .regular) -> NSFont {
@@ -60,9 +56,9 @@ enum PSTheme {
     // MARK: - 尺寸
 
     static let settingsWindowSize = NSSize(width: 820, height: 600)
-    static let sidebarWidth: CGFloat = 186
+    static let sidebarWidth: CGFloat = 200
     static let contentInset: CGFloat = 34
-    static let cardRadius: CGFloat = 14
+    static let cardRadius: CGFloat = 12
     static let controlRadius: CGFloat = 8
     static let rowHeight: CGFloat = 50
     static let cardPadding: CGFloat = 18

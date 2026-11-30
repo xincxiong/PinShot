@@ -1,7 +1,7 @@
 {
   "name": "pinshot-windows",
   "productName": "PinShot",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "PinShot — 截图贴图工具 Windows 版（Electron）",
   "main": "main.js",
   "private": true,

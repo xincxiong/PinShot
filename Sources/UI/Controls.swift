@@ -8,9 +8,6 @@ final class PinCardView: NSView {
     var cornerRadius: CGFloat = PSTheme.cardRadius {
         didSet { needsDisplay = true }
     }
-    var accentHeaderHeight: CGFloat = 0 {
-        didSet { needsDisplay = true }
-    }
 
     override var isOpaque: Bool { false }
 
@@ -19,13 +16,6 @@ final class PinCardView: NSView {
         let path = NSBezierPath(roundedRect: rect, xRadius: cornerRadius, yRadius: cornerRadius)
         PSTheme.cardBackground.setFill()
         path.fill()
-        if accentHeaderHeight > 0 {
-            NSGraphicsContext.saveGraphicsState()
-            path.addClip()
-            PSTheme.accentSoft.setFill()
-            NSRect(x: 0, y: bounds.maxY - accentHeaderHeight, width: bounds.width, height: accentHeaderHeight).fill()
-            NSGraphicsContext.restoreGraphicsState()
-        }
         PSTheme.cardBorder.setStroke()
         path.lineWidth = 1
         path.stroke()
@@ -359,11 +349,11 @@ final class PinSwitch: NSControl {
     override func draw(_ dirtyRect: NSRect) {
         let track = NSBezierPath(roundedRect: bounds, xRadius: bounds.height / 2, yRadius: bounds.height / 2)
         if isOn {
-            PSTheme.accent.setFill()
+            NSColor.systemGreen.setFill()
         } else {
             PSTheme.dynamic(
-                light: PSTheme.hex(0xDCD8D1),
-                dark: PSTheme.hex(0x3A352F)
+                light: PSTheme.hex(0xD1D1D6),
+                dark: PSTheme.hex(0x48484A)
             ).setFill()
         }
         track.fill()
@@ -472,7 +462,7 @@ final class PinSlider: NSControl {
     override func draw(_ dirtyRect: NSRect) {
         let track = trackRect
         let trackPath = NSBezierPath(roundedRect: track, xRadius: track.height / 2, yRadius: track.height / 2)
-        PSTheme.dynamic(light: PSTheme.hex(0xE3DFD8), dark: PSTheme.hex(0x3A352F)).setFill()
+        PSTheme.dynamic(light: PSTheme.hex(0xD8D8DE), dark: PSTheme.hex(0x48484A)).setFill()
         trackPath.fill()
 
         let filled = NSRect(x: track.minX, y: track.minY, width: track.width * fraction, height: track.height)
@@ -486,7 +476,7 @@ final class PinSlider: NSControl {
         let knobPath = NSBezierPath(ovalIn: knob)
         NSColor.white.setFill()
         knobPath.fill()
-        PSTheme.dynamic(light: PSTheme.hex(0xE0DCD4), dark: PSTheme.hex(0x4C463E)).setStroke()
+        PSTheme.dynamic(light: PSTheme.hex(0xD8D8DD), dark: PSTheme.hex(0x55555A)).setStroke()
         knobPath.lineWidth = 1
         knobPath.stroke()
 

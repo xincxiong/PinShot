@@ -8,7 +8,7 @@
 >
 官网：https://xincxiong.github.io/PinShot/ · 最新版本：[Releases](https://github.com/xincxiong/PinShot/releases)
 
-**Windows 版（Beta）**：Electron 便携版，见 [`windows/`](windows/)；下载 [PinShot 1.1.0 for Windows](https://github.com/xincxiong/PinShot/releases/download/v1.4.0/PinShot-1.1.0-windows-x64.zip)。
+**Windows 版（Beta）**：Electron 便携版，见 [`windows/`](windows/)；下载 [PinShot 1.2.0 for Windows](https://github.com/xincxiong/PinShot/releases/download/v1.5.0/PinShot-1.2.0-windows-x64.zip)。
 
 > **English**: PinShot is a native macOS screenshot pinboard — region capture, annotation, resizable pinned windows, floating/desktop placement, auto-hide and clipboard pinning. No dependencies, no Dock icon.
 
@@ -57,9 +57,9 @@
 
 ## 界面设计
 
-PinShot 有一套自己的视觉语言（**Capture instrument**）：暖石墨中性色 + 信号橙，大圆角卡片，自绘开关 / 滑杆 / 按钮，快捷键做成实体键帽，选区用橙色裁切角标。
+设置采用 macOS 风格的侧栏与分组列表，蓝色标记当前选择，绿色开关表示已启用。应用支持浅色和深色外观。
 
-**熊猫主题 App 图标**：石墨底 + 熊猫脸 + 橙色图钉，出现在 Finder / 设置侧边栏 / 首次引导 / 关于页；图标由 `scripts/make-icon.swift` 用 AppKit 矢量绘制生成。
+**动漫熊猫图标**以靛蓝底色搭配橙色图钉。macOS、Windows 和官网共用同一张[图标原画](docs/images/app-icon.png)。在 macOS 上运行 `swift scripts/make-icon.swift` 可重新生成 ICNS。
 
 <img src="docs/images/app-icon.png" width="96" alt="PinShot App 图标">
 
@@ -74,12 +74,12 @@ PinShot 有一套自己的视觉语言（**Capture instrument**）：暖石墨�
 ## 安装
 
 直接下载（macOS 14+ / Apple Silicon）：
-[DMG](https://github.com/xincxiong/PinShot/releases/download/v1.4.0/PinShot-1.4.0-macOS-arm64.dmg) ·
-[ZIP](https://github.com/xincxiong/PinShot/releases/download/v1.4.0/PinShot-1.4.0-macOS-arm64.zip) ·
-[版本说明](https://github.com/xincxiong/PinShot/releases/tag/v1.4.0)
+[DMG](https://github.com/xincxiong/PinShot/releases/download/v1.5.0/PinShot-1.5.0-macOS-arm64.dmg) ·
+[ZIP](https://github.com/xincxiong/PinShot/releases/download/v1.5.0/PinShot-1.5.0-macOS-arm64.zip) ·
+[版本说明](https://github.com/xincxiong/PinShot/releases/tag/v1.5.0)
 
 Windows 10/11 x64（Beta）：
-[ZIP](https://github.com/xincxiong/PinShot/releases/download/v1.4.0/PinShot-1.1.0-windows-x64.zip) ·
+[ZIP](https://github.com/xincxiong/PinShot/releases/download/v1.5.0/PinShot-1.2.0-windows-x64.zip) ·
 [Windows 说明](windows/README.md)
 
 ### Windows 版

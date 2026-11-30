@@ -1,0 +1,151 @@
+name: Build and publish PinShot
+
+on:
+  push:
+    branches:
+      - 'release/v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.versions.outputs.tag }}
+      macos_version: ${{ steps.versions.outputs.macos_version }}
+      windows_version: ${{ steps.versions.outputs.windows_version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check release versions
+        id: versions
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import plistlib
+          import re
+          from pathlib import Path
+
+          macos = plistlib.loads(Path('Resources/Info.plist').read_bytes())['CFBundleShortVersionString']
+          windows = json.loads(Path('windows/package.json').read_text())['version']
+          lock = json.loads(Path('windows/package-lock.json').read_text())
+          if not all(re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', version) for version in (macos, windows)):
+              raise SystemExit('Expected numeric release versions')
+          tag = f'v{macos}'
+          if os.environ['GITHUB_REF_NAME'] != f'release/{tag}':
+              raise SystemExit('The release branch name must match the macOS version')
+          if f'static let version = "{macos}"' not in Path('Sources/Core/Models.swift').read_text():
+              raise SystemExit('Swift and Info.plist versions differ')
+          if windows != lock['version'] or windows != lock['packages']['']['version']:
+              raise SystemExit('Windows package and lockfile versions differ')
+          if not Path(f'docs/releases/{tag}.md').is_file():
+              raise SystemExit('Release notes are missing')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              print(f'tag={tag}\nmacos_version={macos}\nwindows_version={windows}', file=output)
+          PY
+
+  macos:
+    needs: prepare
+    runs-on: macos-15
+    env:
+      VERSION: ${{ needs.prepare.outputs.macos_version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and build the app
+        run: |
+          test "$(uname -m)" = arm64
+          make typecheck
+          make test
+          make build
+          codesign --verify --deep --strict build/PinShot.app
+      - name: Package DMG and ZIP
+        run: |
+          mkdir -p release
+          staging=$(mktemp -d)
+          ditto build/PinShot.app "$staging/PinShot.app"
+          ln -s /Applications "$staging/Applications"
+          name="PinShot-${VERSION}-macOS-arm64"
+          hdiutil create -quiet -fs HFS+ -format UDZO -volname PinShot -srcfolder "$staging" "release/$name.dmg"
+          hdiutil verify "release/$name.dmg"
+          ditto -c -k --sequesterRsrc --keepParent build/PinShot.app "release/$name.zip"
+          unzip -tq "release/$name.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pinshot-macos
+          path: release/
+          if-no-files-found: error
+
+  windows:
+    needs: prepare
+    runs-on: windows-latest
+    env:
+      VERSION: ${{ needs.prepare.outputs.windows_version }}
+    defaults:
+      run:
+        working-directory: windows
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify and build the portable app
+        run: |
+          npm ci
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run package:win
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path dist/PinShot-win32-x64/PinShot.exe)) { throw 'Missing PinShot.exe' }
+          if (!(Test-Path dist/PinShot-win32-x64/resources/app.asar)) { throw 'Missing application bundle' }
+          if ((Get-Item dist/PinShot-win32-x64/PinShot.exe).VersionInfo.ProductVersion -notlike "$env:VERSION*") {
+            throw 'Packaged executable has the wrong version'
+          }
+      - name: Package the Windows ZIP
+        run: |
+          New-Item -ItemType Directory -Path release
+          Compress-Archive -LiteralPath dist/PinShot-win32-x64 -DestinationPath "release/PinShot-${env:VERSION}-windows-x64.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pinshot-windows
+          path: windows/release/
+          if-no-files-found: error
+
+  publish:
+    needs: [prepare, macos, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TAG: ${{ needs.prepare.outputs.tag }}
+      WINDOWS_VERSION: ${{ needs.prepare.outputs.windows_version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pinshot-*
+          merge-multiple: true
+          path: release
+      - name: Verify assets and publish the release
+        run: |
+          macos="PinShot-${TAG#v}-macOS-arm64"
+          windows="PinShot-${WINDOWS_VERSION}-windows-x64.zip"
+          (cd release && sha256sum "$macos.dmg" "$macos.zip" "$windows" > SHA256SUMS)
+          if existing=$(gh release view "$TAG" --json isDraft,targetCommitish --jq 'if .isDraft then .targetCommitish else "published" end'); then
+            if [ "$existing" != "$GITHUB_SHA" ]; then
+              echo "An existing release for $TAG is published or targets a different commit" >&2
+              exit 1
+            fi
+          else
+            gh release create "$TAG" --target "$GITHUB_SHA" --draft \
+              --title "PinShot ${TAG#v}" --notes-file "docs/releases/$TAG.md"
+          fi
+          gh release upload "$TAG" --clobber "release/$macos.dmg" "release/$macos.zip" \
+            "release/$windows" release/SHA256SUMS
+          gh release edit "$TAG" --draft=false --latest

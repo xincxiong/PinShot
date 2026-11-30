@@ -8,6 +8,9 @@ final class PinCardView: NSView {
     var cornerRadius: CGFloat = PSTheme.cardRadius {
         didSet { needsDisplay = true }
     }
+    var accentHeaderHeight: CGFloat = 0 {
+        didSet { needsDisplay = true }
+    }
 
     override var isOpaque: Bool { false }
 
@@ -16,9 +19,21 @@ final class PinCardView: NSView {
         let path = NSBezierPath(roundedRect: rect, xRadius: cornerRadius, yRadius: cornerRadius)
         PSTheme.cardBackground.setFill()
         path.fill()
+        if accentHeaderHeight > 0 {
+            NSGraphicsContext.saveGraphicsState()
+            path.addClip()
+            PSTheme.accentSoft.setFill()
+            NSRect(x: 0, y: bounds.maxY - accentHeaderHeight, width: bounds.width, height: accentHeaderHeight).fill()
+            NSGraphicsContext.restoreGraphicsState()
+        }
         PSTheme.cardBorder.setStroke()
         path.lineWidth = 1
         path.stroke()
+    }
+
+    override func viewDidChangeEffectiveAppearance() {
+        super.viewDidChangeEffectiveAppearance()
+        needsDisplay = true
     }
 }
 
@@ -219,7 +234,7 @@ final class PinButton: NSButton {
 
         let attributes: [NSAttributedString.Key: Any] = [
             .font: buttonFont,
-            .foregroundColor: textColor(pressed: pressed, enabled: enabled)
+            .foregroundColor: textColor(enabled: enabled)
         ]
 
         switch style {
@@ -254,7 +269,7 @@ final class PinButton: NSButton {
         (titleText as NSString).draw(at: origin, withAttributes: attributes)
     }
 
-    private func textColor(pressed: Bool, enabled: Bool) -> NSColor {
+    private func textColor(enabled: Bool) -> NSColor {
         guard enabled else { return PSTheme.textTertiary }
         switch style {
         case .primary:
@@ -262,7 +277,7 @@ final class PinButton: NSButton {
         case .secondary:
             return PSTheme.textPrimary
         case .text:
-            return (isHovering || pressed) ? PSTheme.accentHover : PSTheme.accent
+            return PSTheme.accentText
         }
     }
 }

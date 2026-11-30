@@ -36,7 +36,7 @@ const os = require('node:os');
 // ---------------------------------------------------------------------------
 
 const APP_NAME = 'PinShot';
-const APP_VERSION = '1.0.0';
+const { version: APP_VERSION } = require('./package.json');
 const IS_MAC = process.platform === 'darwin';
 const IS_WIN = process.platform === 'win32';
 

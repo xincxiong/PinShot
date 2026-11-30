@@ -25,20 +25,41 @@
   const ghostValue = document.getElementById('ghostValue');
   const closeBtn = document.getElementById('closeBtn');
   const resetBtn = document.getElementById('resetBtn');
+  const resetStatus = document.getElementById('resetStatus');
   const hotkeyWarning = document.getElementById('hotkeyWarning');
   const hotkeyWarningText = document.getElementById('hotkeyWarningText');
   const sidebarVersion = document.getElementById('sidebarVersion');
   const aboutVersion = document.getElementById('aboutVersion');
-
-  const state = {
-    settings: null,
-    applying: false,
-    pendingDelay: null,
-    pendingGhost: null,
-  };
+  const pinPreview = document.getElementById('pinPreview');
+  const pinPreviewState = document.getElementById('pinPreviewState');
+  let pendingDelay;
+  let pendingGhost;
 
   function setSwitch(element, checked) {
     element.setAttribute('aria-checked', checked ? 'true' : 'false');
+  }
+
+  function isOn(key) {
+    return document.getElementById(key).getAttribute('aria-checked') === 'true';
+  }
+
+  function updatePinPreview() {
+    const autoHide = isOn('autoHideEnabled');
+    const hideEntirely = isOn('hideEntirely');
+    const percent = Number(ghostSlider.value);
+    const visiblePercent = !autoHide ? 100 : hideEntirely ? 0 : percent;
+    const label = !autoHide ? '保持可见' : hideEntirely ? '完全隐藏' : `淡出后 · ${percent}%`;
+
+    delaySlider.disabled = !autoHide;
+    ghostSlider.disabled = !autoHide || hideEntirely;
+    document.getElementById('hideEntirely').disabled = !autoHide;
+    document.getElementById('clickThroughWhenHidden').disabled = !autoHide;
+
+    pinPreview.style.setProperty('--preview-visibility', visiblePercent / 100);
+    pinPreview.toggleAttribute('data-border', isOn('showPinBorder'));
+    pinPreview.toggleAttribute('data-shadow', isOn('showPinShadow'));
+    pinPreviewState.textContent = label;
+    pinPreview.setAttribute('aria-label', `贴图预览，正常显示与${label}`);
   }
 
   function updateSliderTrack(input) {
@@ -51,29 +72,29 @@
 
   function render(settings) {
     if (!settings) return;
-    state.settings = settings;
-    state.applying = true;
-
     for (const key of TOGGLE_KEYS) {
-      const element = document.getElementById(key);
-      if (element) setSwitch(element, settings[key] !== false);
+      if (typeof settings[key] === 'boolean') {
+        setSwitch(document.getElementById(key), settings[key]);
+      }
     }
 
     const delay = Number(settings.autoHideDelay);
-    if (Number.isFinite(delay)) {
+    if (Number.isFinite(delay) && !pendingDelay) {
       delaySlider.value = String(delay);
       updateSliderTrack(delaySlider);
       delayValue.textContent = `${delay.toFixed(1)} s`;
     }
 
     const ghostPercent = Math.round((Number(settings.ghostAlpha) || 0.15) * 100);
-    ghostSlider.value = String(ghostPercent);
-    updateSliderTrack(ghostSlider);
-    ghostValue.textContent = `${ghostPercent}%`;
+    if (!pendingGhost) {
+      ghostSlider.value = String(ghostPercent);
+      updateSliderTrack(ghostSlider);
+      ghostValue.textContent = `${ghostPercent}%`;
+    }
 
     if (settings.version) {
       if (sidebarVersion) sidebarVersion.textContent = `v${settings.version} · Windows`;
-      if (aboutVersion) aboutVersion.textContent = `v${settings.version} · Electron MVP`;
+      if (aboutVersion) aboutVersion.textContent = `v${settings.version} · Windows`;
     }
 
     if (settings.hotkeyStatus) {
@@ -91,7 +112,7 @@
       }
     }
 
-    state.applying = false;
+    updatePinPreview();
   }
 
   function update(patch) {
@@ -100,10 +121,14 @@
   }
 
   function selectPane(pane) {
-    for (const item of navItems) item.classList.toggle('active', item.dataset.pane === pane);
-    for (const section of panes) section.classList.toggle('active', section.dataset.pane === pane);
-    const content = document.getElementById('content');
-    if (content) content.scrollTop = 0;
+    if (!panes.some((section) => section.dataset.pane === pane)) return;
+    for (const item of navItems) {
+      const selected = item.dataset.pane === pane;
+      item.classList.toggle('active', selected);
+      if (selected) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
+    }
+    for (const section of panes) section.hidden = section.dataset.pane !== pane;
   }
 
   for (const item of navItems) {
@@ -112,12 +137,10 @@
 
   for (const key of TOGGLE_KEYS) {
     const element = document.getElementById(key);
-    if (!element) continue;
     element.addEventListener('click', () => {
-      const current = state.settings ? state.settings[key] !== false : true;
-      const next = !current;
+      const next = !isOn(key);
       setSwitch(element, next);
-      if (state.settings) state.settings[key] = next;
+      updatePinPreview();
       update({ [key]: next });
     });
   }
@@ -126,10 +149,9 @@
     const value = Number(delaySlider.value);
     updateSliderTrack(delaySlider);
     delayValue.textContent = `${value.toFixed(1)} s`;
-    if (state.settings) state.settings.autoHideDelay = value;
-    if (state.pendingDelay) clearTimeout(state.pendingDelay);
-    state.pendingDelay = setTimeout(() => {
-      state.pendingDelay = null;
+    clearTimeout(pendingDelay);
+    pendingDelay = setTimeout(() => {
+      pendingDelay = undefined;
       update({ autoHideDelay: value });
     }, 60);
   }
@@ -138,10 +160,10 @@
     const percent = Number(ghostSlider.value);
     updateSliderTrack(ghostSlider);
     ghostValue.textContent = `${percent}%`;
-    if (state.settings) state.settings.ghostAlpha = percent / 100;
-    if (state.pendingGhost) clearTimeout(state.pendingGhost);
-    state.pendingGhost = setTimeout(() => {
-      state.pendingGhost = null;
+    updatePinPreview();
+    clearTimeout(pendingGhost);
+    pendingGhost = setTimeout(() => {
+      pendingGhost = undefined;
       update({ ghostAlpha: percent / 100 });
     }, 60);
   }
@@ -149,25 +171,49 @@
   delaySlider.addEventListener('input', scheduleDelayUpdate);
   ghostSlider.addEventListener('input', scheduleGhostUpdate);
 
-  closeBtn.addEventListener('click', () => api.close());
+  function closeSettings() {
+    if (pendingDelay) {
+      clearTimeout(pendingDelay);
+      update({ autoHideDelay: Number(delaySlider.value) });
+    }
+    if (pendingGhost) {
+      clearTimeout(pendingGhost);
+      update({ ghostAlpha: Number(ghostSlider.value) / 100 });
+    }
+    api?.close();
+  }
+
+  closeBtn.addEventListener('click', closeSettings);
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       event.preventDefault();
-      api.close();
+      closeSettings();
     }
   });
 
-  resetBtn.addEventListener('click', () => {
+  resetBtn.addEventListener('click', async () => {
     if (!api || !api.reset) return;
-    api
-      .reset()
-      .then((settings) => render(settings))
-      .catch((error) => console.error('恢复默认失败', error));
+    clearTimeout(pendingDelay);
+    clearTimeout(pendingGhost);
+    pendingDelay = undefined;
+    pendingGhost = undefined;
+    resetBtn.disabled = true;
+    resetStatus.textContent = '';
+    try {
+      render(await api.reset());
+      resetStatus.textContent = '已恢复默认设置';
+    } catch (error) {
+      console.error('恢复默认失败', error);
+      resetStatus.textContent = '恢复失败，请重试';
+    } finally {
+      resetBtn.disabled = false;
+    }
   });
 
   // 初始化
   updateSliderTrack(delaySlider);
   updateSliderTrack(ghostSlider);
+  updatePinPreview();
 
   if (api) {
     api.onInit(render);

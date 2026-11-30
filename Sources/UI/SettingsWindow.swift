@@ -4,7 +4,7 @@ import AppKit
 
 /// PinShot 设置窗口（UI 改版：侧边栏 + 内容面板）。
 ///
-/// 左侧 220pt 侧边栏（App 标识、4 个导航、权限状态与版本），
+/// 左侧侧边栏（App 标识、4 个导航、权限状态与版本），
 /// 右侧内容页（大标题 + 说明 + 圆角卡片）。视觉全部来自 `PSTheme` 与 `Controls.swift`。
 /// 所有控件变化立即写回 `AppSettings.shared`；`show()` 与设置变更通知都会刷新控件状态。
 @MainActor
@@ -46,8 +46,9 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     private let desktopPlacementSwitch = PinSwitch()
     private let delaySlider = PinSlider()
     private let ghostSlider = PinSlider()
-    private let delayValueLabel = PSTheme.label("", font: PSTheme.mono(11), color: PSTheme.textPrimary, alignment: .right)
-    private let ghostValueLabel = PSTheme.label("", font: PSTheme.mono(11), color: PSTheme.textPrimary, alignment: .right)
+    private let delayValueLabel = PSTheme.label("", font: PSTheme.mono(11), color: PSTheme.textPrimary, alignment: .center)
+    private let ghostValueLabel = PSTheme.label("", font: PSTheme.mono(11), color: PSTheme.textPrimary, alignment: .center)
+    private let pinPreview = PinPreviewView()
 
     // MARK: 启动与权限页
     private let launchAtLoginSwitch = PinSwitch()
@@ -170,7 +171,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         ghostSlider.maxValue = 0.6
         ghostSlider.target = self
         ghostSlider.action = #selector(ghostSliderChanged(_:))
-        ghostSlider.setAccessibilityLabel("幽灵透明度")
+        ghostSlider.setAccessibilityLabel("淡出后可见度")
 
         for label in [delayValueLabel, ghostValueLabel] {
             label.setContentHuggingPriority(.required, for: .horizontal)
@@ -227,9 +228,15 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     }
 
     private func buildSidebar() {
-        let appIcon = AppIconWellView(size: 56)
-        let nameLabel = PSTheme.label("PinShot", font: PSTheme.display(18, weight: .semibold), color: PSTheme.textPrimary)
-        let taglineLabel = PSTheme.label("截图挂件", font: PSTheme.text(11), color: PSTheme.textSecondary)
+        let appIcon = AppIconWellView(size: 44)
+        let nameLabel = PSTheme.label("PinShot", font: PSTheme.display(19), color: PSTheme.textPrimary)
+        let settingsLabel = PSTheme.label("设置", font: PSTheme.text(11), color: PSTheme.textSecondary)
+        let brandText = NSStackView(views: [nameLabel, settingsLabel])
+        brandText.orientation = .vertical
+        brandText.alignment = .leading
+        brandText.spacing = 3
+        brandText.translatesAutoresizingMaskIntoConstraints = false
+        let brand = horizontalStack([appIcon, brandText])
 
         let navStack = NSStackView()
         navStack.orientation = .vertical
@@ -248,37 +255,32 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         let versionLabel = PSTheme.label(
             "v\(PinShotConstants.version)",
             font: PSTheme.mono(11),
-            color: PSTheme.textTertiary
+            color: PSTheme.textSecondary
         )
-        let bottomStack = NSStackView(views: [sidebarStatus, versionLabel])
+        let footerDivider = PSTheme.makeSeparator()
+        let bottomStack = NSStackView(views: [footerDivider, sidebarStatus, versionLabel])
         bottomStack.orientation = .vertical
         bottomStack.alignment = .leading
         bottomStack.spacing = 5
+        bottomStack.setCustomSpacing(12, after: footerDivider)
         bottomStack.translatesAutoresizingMaskIntoConstraints = false
 
-        sidebarView.addSubview(appIcon)
-        sidebarView.addSubview(nameLabel)
-        sidebarView.addSubview(taglineLabel)
+        sidebarView.addSubview(brand)
         sidebarView.addSubview(navStack)
         sidebarView.addSubview(bottomStack)
 
         NSLayoutConstraint.activate([
-            appIcon.leadingAnchor.constraint(equalTo: sidebarView.leadingAnchor, constant: 20),
-            appIcon.topAnchor.constraint(equalTo: sidebarView.topAnchor, constant: 56),
+            brand.leadingAnchor.constraint(equalTo: sidebarView.leadingAnchor, constant: 22),
+            brand.topAnchor.constraint(equalTo: sidebarView.topAnchor, constant: 49),
 
-            nameLabel.leadingAnchor.constraint(equalTo: sidebarView.leadingAnchor, constant: 20),
-            nameLabel.topAnchor.constraint(equalTo: appIcon.bottomAnchor, constant: 14),
-
-            taglineLabel.leadingAnchor.constraint(equalTo: sidebarView.leadingAnchor, constant: 20),
-            taglineLabel.topAnchor.constraint(equalTo: nameLabel.bottomAnchor, constant: 2),
-
-            navStack.leadingAnchor.constraint(equalTo: sidebarView.leadingAnchor, constant: 10),
-            navStack.trailingAnchor.constraint(equalTo: sidebarView.trailingAnchor, constant: -10),
-            navStack.topAnchor.constraint(equalTo: taglineLabel.bottomAnchor, constant: 26),
+            navStack.leadingAnchor.constraint(equalTo: sidebarView.leadingAnchor, constant: 14),
+            navStack.trailingAnchor.constraint(equalTo: sidebarView.trailingAnchor, constant: -14),
+            navStack.topAnchor.constraint(equalTo: brand.bottomAnchor, constant: 24),
 
             bottomStack.leadingAnchor.constraint(equalTo: sidebarView.leadingAnchor, constant: 20),
-            bottomStack.trailingAnchor.constraint(lessThanOrEqualTo: sidebarView.trailingAnchor, constant: -16),
-            bottomStack.bottomAnchor.constraint(equalTo: sidebarView.bottomAnchor, constant: -20)
+            bottomStack.trailingAnchor.constraint(equalTo: sidebarView.trailingAnchor, constant: -20),
+            bottomStack.bottomAnchor.constraint(equalTo: sidebarView.bottomAnchor, constant: -20),
+            footerDivider.widthAnchor.constraint(equalTo: bottomStack.widthAnchor)
         ])
     }
 
@@ -303,13 +305,13 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     // MARK: - 页面搭建
 
     private func buildPaneViews() {
-        addPane(.capture, title: "截图", subtitle: "用两个快捷键完成截图的两种落点", cards: captureCards())
-        addPane(.pin, title: "贴图", subtitle: "自动隐藏、透明度与外观", cards: pinCards())
-        addPane(.launch, title: "启动与权限", subtitle: "开机启动、屏幕录制权限与维护", cards: launchCards())
-        addPane(.about, title: "关于", subtitle: "PinShot · 把截图钉在屏幕最上层", cards: aboutCards())
+        addPane(.capture, title: "截图", subtitle: "快速框选、标注并贴到屏幕", cards: captureCards())
+        addPane(.pin, title: "贴图", subtitle: "调整贴图在桌面上的显示方式", cards: pinCards())
+        addPane(.launch, title: "启动与权限", subtitle: "管理登录启动和屏幕录制权限", cards: launchCards())
+        addPane(.about, title: "关于", subtitle: nil, cards: aboutCards())
     }
 
-    private func addPane(_ pane: Pane, title: String, subtitle: String, cards: [NSView]) {
+    private func addPane(_ pane: Pane, title: String, subtitle: String?, cards: [NSView]) {
         let paneView = NSView()
         paneView.translatesAutoresizingMaskIntoConstraints = false
         contentHost.addSubview(paneView)
@@ -383,7 +385,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
 
     // MARK: 卡片 / 行 helper
 
-    private func makeCard(title: (symbol: String, text: String)? = nil, rows: [NSView]) -> PinCardView {
+    private func makeCard(title: (symbol: String, text: String), emphasized: Bool = false, rows: [NSView]) -> PinCardView {
         let card = PSTheme.makeCard()
         card.translatesAutoresizingMaskIntoConstraints = false
 
@@ -393,21 +395,22 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         body.spacing = 0
         body.translatesAutoresizingMaskIntoConstraints = false
 
-        if let title {
-            let header = NSView()
-            header.translatesAutoresizingMaskIntoConstraints = false
-            let titleView = PSTheme.cardTitle(symbol: title.symbol, title: title.text)
-            header.addSubview(titleView)
-            NSLayoutConstraint.activate([
-                titleView.leadingAnchor.constraint(equalTo: header.leadingAnchor),
-                titleView.trailingAnchor.constraint(lessThanOrEqualTo: header.trailingAnchor),
-                titleView.centerYAnchor.constraint(equalTo: header.centerYAnchor),
-                header.heightAnchor.constraint(equalToConstant: 36)
-            ])
-            body.addArrangedSubview(header)
-            header.widthAnchor.constraint(equalTo: body.widthAnchor).isActive = true
-            addSeparator(to: body)
-        }
+        let headerHeight: CGFloat = 39
+        let cardInset: CGFloat = 4
+        card.accentHeaderHeight = emphasized ? headerHeight + cardInset : 0
+        let header = NSView()
+        header.translatesAutoresizingMaskIntoConstraints = false
+        let titleView = PSTheme.cardTitle(symbol: title.symbol, title: title.text, emphasized: emphasized)
+        header.addSubview(titleView)
+        body.addArrangedSubview(header)
+        NSLayoutConstraint.activate([
+            titleView.leadingAnchor.constraint(equalTo: header.leadingAnchor),
+            titleView.trailingAnchor.constraint(lessThanOrEqualTo: header.trailingAnchor),
+            titleView.centerYAnchor.constraint(equalTo: header.centerYAnchor),
+            header.heightAnchor.constraint(equalToConstant: headerHeight),
+            header.widthAnchor.constraint(equalTo: body.widthAnchor)
+        ])
+        addSeparator(to: body)
 
         for (index, row) in rows.enumerated() {
             if index > 0 { addSeparator(to: body) }
@@ -419,8 +422,8 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         NSLayoutConstraint.activate([
             body.leadingAnchor.constraint(equalTo: card.leadingAnchor, constant: 18),
             body.trailingAnchor.constraint(equalTo: card.trailingAnchor, constant: -18),
-            body.topAnchor.constraint(equalTo: card.topAnchor, constant: 4),
-            body.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -4)
+            body.topAnchor.constraint(equalTo: card.topAnchor, constant: cardInset),
+            body.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -cardInset)
         ])
         return card
     }
@@ -464,44 +467,88 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     private func captureCards() -> [NSView] {
         pinHotKeyRow = HotKeyRowView(
             title: "截图并贴图",
-            subtitle: "截图后立即成为置顶挂件，可以拖动、缩放、自动隐藏。",
+            subtitle: "框选后可添加标注，再贴到屏幕上",
             combo: settings.capturePinHotKey
         )
         copyHotKeyRow = HotKeyRowView(
             title: "截图并复制",
-            subtitle: "截图后直接写入剪贴板，不创建挂件。",
+            subtitle: "将截图复制到剪贴板",
             combo: settings.captureCopyHotKey
         )
 
         pinHotKeyRow.onBeginRecording = { [weak self] in self?.copyHotKeyRow?.cancelRecording() }
         pinHotKeyRow.onCommit = { [weak self] combo in self?.commitHotKey(combo, forPin: true) }
         pinHotKeyRow.conflictProvider = { [weak self] combo in
-            guard let self, self.settings.captureCopyHotKey == combo else { return nil }
-            return "截图并复制"
+            if combo == self?.settings.captureCopyHotKey { return "截图并复制" }
+            return combo == .defaultCaptureGIF ? "录制 GIF" : nil
         }
         copyHotKeyRow.onBeginRecording = { [weak self] in self?.pinHotKeyRow?.cancelRecording() }
         copyHotKeyRow.onCommit = { [weak self] combo in self?.commitHotKey(combo, forPin: false) }
         copyHotKeyRow.conflictProvider = { [weak self] combo in
-            guard let self, self.settings.capturePinHotKey == combo else { return nil }
-            return "截图并贴图"
+            if combo == self?.settings.capturePinHotKey { return "截图并贴图" }
+            return combo == .defaultCaptureGIF ? "录制 GIF" : nil
         }
 
-        let hotKeyCard = makeCard(title: ("command", "快捷键"), rows: [pinHotKeyRow, copyHotKeyRow])
-        let tipsCard = makeCard(title: ("sparkles", "使用提示"), rows: [
-            makeRow(title: "框选截图", subtitle: "按下快捷键后拖动框选屏幕区域，松手即刻生效；ESC 或右键取消。"),
-            makeRow(title: "标注截图", subtitle: "框选完成后进入标注编辑器，可画笔 / 箭头 / 矩形 / 高亮；Enter 直接完成贴图。"),
-            makeRow(title: "截图前自动隐藏旧贴图", subtitle: "已有挂件会短暂隐藏，避免被截进新图里。")
+        let gifRow = makeRow(
+            title: "录制 GIF",
+            subtitle: "框选后开始录制，按 Enter 停止",
+            trailing: [PSTheme.makeKeycap(HotKeyCombo.defaultCaptureGIF.display)]
+        )
+        let hotKeyCard = makeCard(
+            title: ("command", "全局快捷键"),
+            emphasized: true,
+            rows: [pinHotKeyRow, copyHotKeyRow, gifRow]
+        )
+        return [hotKeyCard, makeCaptureWorkflow()]
+    }
+
+    private func makeCaptureWorkflow() -> NSView {
+        let title = PSTheme.label("截图流程", font: PSTheme.text(13, weight: .semibold), color: PSTheme.textPrimary)
+        title.setAccessibilityRole(.heading)
+        let tiles = horizontalStack([
+            makeWorkflowTile(symbol: "viewfinder", title: "框选区域", subtitle: "拖动框选，Esc 取消"),
+            makeWorkflowTile(symbol: "pencil", title: "添加标注", subtitle: "用箭头、矩形或高亮标记"),
+            makeWorkflowTile(symbol: "return", title: "确认结果", subtitle: "按 Enter 贴图或复制")
         ])
-        return [hotKeyCard, tipsCard]
+        tiles.distribution = .fillEqually
+        let workflow = NSStackView(views: [title, tiles])
+        workflow.orientation = .vertical
+        workflow.alignment = .leading
+        workflow.spacing = 9
+        workflow.translatesAutoresizingMaskIntoConstraints = false
+        tiles.widthAnchor.constraint(equalTo: workflow.widthAnchor).isActive = true
+        return workflow
+    }
+
+    private func makeWorkflowTile(symbol: String, title: String, subtitle: String) -> NSView {
+        let tile = PSTheme.makeCard()
+        tile.cornerRadius = 10
+        tile.translatesAutoresizingMaskIntoConstraints = false
+        let icon = PSTheme.makeIconBadge(symbol: symbol, tint: PSTheme.accentText, size: 27)
+        let text = NSStackView(views: [icon, PSTheme.rowTitle(title), PSTheme.rowSubtitle(subtitle)])
+        text.orientation = .vertical
+        text.alignment = .leading
+        text.spacing = 3
+        text.setCustomSpacing(7, after: icon)
+        text.translatesAutoresizingMaskIntoConstraints = false
+        tile.addSubview(text)
+        NSLayoutConstraint.activate([
+            text.leadingAnchor.constraint(equalTo: tile.leadingAnchor, constant: 12),
+            text.trailingAnchor.constraint(lessThanOrEqualTo: tile.trailingAnchor, constant: -12),
+            text.topAnchor.constraint(equalTo: tile.topAnchor, constant: 12),
+            text.bottomAnchor.constraint(equalTo: tile.bottomAnchor, constant: -12)
+        ])
+        return tile
     }
 
     private func pinCards() -> [NSView] {
-        let autoHideCard = makeCard(title: ("eye.slash", "自动隐藏"), rows: [
+        let autoHideCard = makeCard(title: ("eye.slash", "自动隐藏"), emphasized: true, rows: [
             makeRow(
                 title: "自动隐藏贴图",
-                subtitle: "鼠标离开后自动淡出，回到挂件位置立即恢复。",
+                subtitle: "鼠标离开后淡出，移回贴图位置时恢复",
                 trailing: [autoHideSwitch]
             ),
+            pinPreview,
             makeSliderRow(
                 title: "隐藏延迟",
                 subtitle: "鼠标离开多久后开始淡出",
@@ -509,19 +556,19 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
                 valueLabel: delayValueLabel
             ),
             makeSliderRow(
-                title: "幽灵透明度",
+                title: "淡出后可见度",
                 subtitle: "隐藏时保留的可见程度",
                 slider: ghostSlider,
                 valueLabel: ghostValueLabel
             ),
             makeRow(
                 title: "完全隐藏",
-                subtitle: "淡出后完全不显示，而不是保留残影。",
+                subtitle: "淡出后把贴图完全隐藏",
                 trailing: [hideEntirelySwitch]
             ),
             makeRow(
                 title: "隐藏时点击穿透",
-                subtitle: "隐藏状态下鼠标点击直接穿过挂件。",
+                subtitle: "隐藏后可点击贴图下方的窗口",
                 trailing: [clickThroughSwitch]
             )
         ])
@@ -529,16 +576,16 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         let placementCard = makeCard(title: ("desktopcomputer", "放置"), rows: [
             makeRow(
                 title: "新贴图挂在桌面",
-                subtitle: "放在桌面图标之上、普通窗口之下，像桌面便签；关闭则浮在所有窗口最上层。",
+                subtitle: "桌面贴图位于普通窗口下方，始终可见于桌面",
                 trailing: [desktopPlacementSwitch]
             )
         ])
 
         let appearanceCard = makeCard(title: ("paintbrush", "外观"), rows: [
-            makeRow(title: "贴图边框", subtitle: "1px 自适应描边", trailing: [borderSwitch]),
-            makeRow(title: "贴图阴影", subtitle: "窗口投影，让挂件浮在窗口之上", trailing: [shadowSwitch])
+            makeRow(title: "贴图边框", subtitle: "按图片亮度自动选择描边颜色", trailing: [borderSwitch]),
+            makeRow(title: "贴图阴影", subtitle: "在贴图下方显示阴影", trailing: [shadowSwitch])
         ])
-        return [autoHideCard, placementCard, appearanceCard]
+        return [autoHideCard, appearanceCard, placementCard]
     }
 
     private func launchCards() -> [NSView] {
@@ -560,7 +607,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
                 recheckPermissionButton
             ]
         )
-        let permissionCard = makeCard(title: ("lock.shield", "权限"), rows: [launchPermissionRow])
+        let permissionCard = makeCard(title: ("lock.shield", "权限"), emphasized: true, rows: [launchPermissionRow])
 
         let maintenanceCard = makeCard(title: ("arrow.counterclockwise", "维护"), rows: [
             makeRow(
@@ -569,20 +616,17 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
                 trailing: [resetDefaultsButton]
             )
         ])
-        return [launchCard, permissionCard, maintenanceCard]
+        return [permissionCard, launchCard, maintenanceCard]
     }
 
     private func aboutCards() -> [NSView] {
         let infoCard = makeAboutInfoCard()
         let hotKeyCard = makeCard(title: ("command", "快捷键"), rows: [
             makeRow(title: "截图并贴图", trailing: [aboutPinKeycap]),
-            makeRow(title: "截图并复制", trailing: [aboutCopyKeycap])
+            makeRow(title: "截图并复制", trailing: [aboutCopyKeycap]),
+            makeRow(title: "录制 GIF", trailing: [PSTheme.makeKeycap(HotKeyCombo.defaultCaptureGIF.display)])
         ])
-        let designCard = makeCard(title: ("paintbrush", "设计与实现"), rows: [
-            makeRow(title: "视觉语言", subtitle: "暖石墨中性色 + 信号橙，快捷键键帽与裁切角标"),
-            makeRow(title: "界面组件", subtitle: "开关、滑杆、键帽与卡片均为自绘，随浅色 / 深色外观自动适配。")
-        ])
-        return [infoCard, hotKeyCard, designCard]
+        return [infoCard, hotKeyCard]
     }
 
     private func makeAboutInfoCard() -> PinCardView {
@@ -691,6 +735,17 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         ghostSlider.isEnabled = autoHide && !hideEntirelySwitch.isOn
         delayValueLabel.textColor = autoHide ? PSTheme.textPrimary : PSTheme.textTertiary
         ghostValueLabel.textColor = ghostSlider.isEnabled ? PSTheme.textPrimary : PSTheme.textTertiary
+        updatePinPreview()
+    }
+
+    private func updatePinPreview() {
+        pinPreview.update(
+            autoHide: autoHideSwitch.isOn,
+            hideEntirely: hideEntirelySwitch.isOn,
+            opacity: settings.ghostAlpha,
+            showBorder: borderSwitch.isOn,
+            showShadow: shadowSwitch.isOn
+        )
     }
 
     /// 把 UI 值写回设置时抑制通知回刷（拖动滑杆不会抖动）。
@@ -718,10 +773,12 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
 
     @objc private func borderToggled(_ sender: PinSwitch) {
         applySettingsChange { settings.showPinBorder = sender.isOn }
+        updatePinPreview()
     }
 
     @objc private func shadowToggled(_ sender: PinSwitch) {
         applySettingsChange { settings.showPinShadow = sender.isOn }
+        updatePinPreview()
     }
 
     @objc private func desktopPlacementToggled(_ sender: PinSwitch) {
@@ -738,6 +795,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         let value = (sender.doubleValue * 100).rounded() / 100
         applySettingsChange { settings.ghostAlpha = CGFloat(value) }
         ghostValueLabel.stringValue = Self.percentText(CGFloat(value))
+        updatePinPreview()
     }
 
     @objc private func launchAtLoginToggled(_ sender: PinSwitch) {
@@ -845,12 +903,12 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
 
 /// 设置卡片里的一行快捷键：标题 + 说明 + 键帽 + 录制按钮。
 ///
-/// 点击「录制」进入行内录制态：橙色描边 + 说明行变为录制提示，键帽实时预览；
+/// 点击「更改」进入行内录制态：橙色描边 + 说明行变为录制提示，键帽实时预览；
 /// ESC 取消、无修饰键拒绝、与另一个快捷键冲突时行内红字提示（不弹窗）。
 @MainActor
 private final class HotKeyRowView: SettingsRowView {
     private let keycapSlot = KeycapSlotView(frame: .zero)
-    private let recordButton = PinButton(title: "录制", style: .secondary)
+    private let recordButton = PinButton(title: "更改", style: .secondary)
     private(set) var combo: HotKeyCombo?
     private(set) var isRecording = false
 
@@ -866,7 +924,7 @@ private final class HotKeyRowView: SettingsRowView {
         super.init(title: title, subtitle: subtitle)
         recordButton.target = self
         recordButton.action = #selector(recordTapped)
-        recordButton.setAccessibilityLabel("录制快捷键")
+        recordButton.setAccessibilityLabel("更改\(title)的快捷键")
         setTrailing([keycapSlot, recordButton])
         keycapSlot.setText(combo.display)
     }
@@ -899,7 +957,7 @@ private final class HotKeyRowView: SettingsRowView {
         isRecording = true
         setHighlight(true)
         resetSubtitle()
-        showTransientSubtitle("按下新的快捷键 · ESC 取消", color: PSTheme.accent)
+        showTransientSubtitle("按下新的快捷键 · Esc 取消", color: PSTheme.accentText)
         setRecordButtonTitle("取消")
         monitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .flagsChanged]) { [weak self] event in
             guard let self else { return event }
@@ -918,16 +976,14 @@ private final class HotKeyRowView: SettingsRowView {
             self.monitor = nil
         }
         setHighlight(false)
-        setRecordButtonTitle("录制")
+        setRecordButtonTitle("更改")
         resetSubtitle()
         keycapSlot.setText(combo?.display ?? "未设置")
     }
 
     private func setRecordButtonTitle(_ title: String) {
         recordButton.titleText = title
-        recordButton.setAccessibilityLabel(title == "录制" ? "录制快捷键" : "取消录制")
-        recordButton.invalidateIntrinsicContentSize()
-        recordButton.needsDisplay = true
+        recordButton.setAccessibilityLabel(isRecording ? "取消录制" : "更改\(titleLabel.stringValue)的快捷键")
     }
 
     private func handle(_ event: NSEvent) -> NSEvent? {
@@ -978,6 +1034,139 @@ private final class HotKeyRowView: SettingsRowView {
         if flags.contains(.shift) { text += "⇧" }
         if flags.contains(.command) { text += "⌘" }
         return text
+    }
+}
+
+// MARK: - 贴图预览
+
+@MainActor
+private final class PinPreviewView: NSView {
+    private let normal = PinPreviewSurface()
+    private let faded = PinPreviewSurface()
+    private let fadedLabel = PSTheme.rowSubtitle("")
+
+    init() {
+        super.init(frame: .zero)
+        translatesAutoresizingMaskIntoConstraints = false
+        let samples = NSStackView(views: [
+            makeSample(surface: normal, label: PSTheme.rowSubtitle("正常显示")),
+            makeSample(surface: faded, label: fadedLabel)
+        ])
+        samples.orientation = .horizontal
+        samples.distribution = .fillEqually
+        samples.alignment = .top
+        samples.spacing = 12
+        samples.translatesAutoresizingMaskIntoConstraints = false
+        addSubview(samples)
+        NSLayoutConstraint.activate([
+            samples.leadingAnchor.constraint(equalTo: leadingAnchor),
+            samples.trailingAnchor.constraint(equalTo: trailingAnchor),
+            samples.topAnchor.constraint(equalTo: topAnchor, constant: 8),
+            samples.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -8)
+        ])
+    }
+
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    private func makeSample(surface: PinPreviewSurface, label: NSTextField) -> NSStackView {
+        let column = NSStackView(views: [surface, label])
+        column.orientation = .vertical
+        column.alignment = .leading
+        column.spacing = 4
+        column.translatesAutoresizingMaskIntoConstraints = false
+        surface.translatesAutoresizingMaskIntoConstraints = false
+        surface.widthAnchor.constraint(equalTo: column.widthAnchor).isActive = true
+        surface.heightAnchor.constraint(equalToConstant: 64).isActive = true
+        return column
+    }
+
+    func update(autoHide: Bool, hideEntirely: Bool, opacity: CGFloat, showBorder: Bool, showShadow: Bool) {
+        normal.update(opacity: 1, showBorder: showBorder, showShadow: showShadow)
+        if !autoHide {
+            fadedLabel.stringValue = "保持可见"
+        } else if hideEntirely {
+            fadedLabel.stringValue = "完全隐藏"
+        } else {
+            fadedLabel.stringValue = "淡出后 · \(Int((opacity * 100).rounded()))%"
+        }
+        faded.update(
+            opacity: autoHide ? (hideEntirely ? 0 : opacity) : 1,
+            showBorder: showBorder,
+            showShadow: showShadow
+        )
+    }
+}
+
+@MainActor
+private final class PinPreviewSurface: NSView {
+    private var pinOpacity: CGFloat = 1
+    private var showsBorder = true
+    private var showsShadow = true
+
+    func update(opacity: CGFloat, showBorder: Bool, showShadow: Bool) {
+        pinOpacity = opacity
+        showsBorder = showBorder
+        showsShadow = showShadow
+        needsDisplay = true
+    }
+
+    override func draw(_ dirtyRect: NSRect) {
+        let surface = NSBezierPath(roundedRect: bounds.insetBy(dx: 0.5, dy: 0.5), xRadius: 8, yRadius: 8)
+        NSGraphicsContext.saveGraphicsState()
+        surface.addClip()
+        PSTheme.contentBackground.setFill()
+        surface.fill()
+        PSTheme.cardBorder.setFill()
+        for x in stride(from: 4, to: Int(bounds.width), by: 8) {
+            for y in stride(from: 4, to: Int(bounds.height), by: 8) {
+                NSRect(x: CGFloat(x), y: CGFloat(y), width: 1.5, height: 1.5).fill()
+            }
+        }
+        drawPin()
+        NSGraphicsContext.restoreGraphicsState()
+        PSTheme.cardBorder.setStroke()
+        surface.stroke()
+    }
+
+    private func drawPin() {
+        guard pinOpacity > 0, let context = NSGraphicsContext.current?.cgContext else { return }
+        let rect = NSRect(x: bounds.midX - 39, y: bounds.midY - 21, width: 78, height: 42)
+        let pin = NSBezierPath(roundedRect: rect, xRadius: 5, yRadius: 5)
+        context.saveGState()
+        context.setAlpha(pinOpacity)
+        context.beginTransparencyLayer(auxiliaryInfo: nil)
+        if showsShadow {
+            context.setShadow(offset: CGSize(width: 0, height: -2), blur: 5, color: NSColor.black.withAlphaComponent(0.28).cgColor)
+        }
+        PSTheme.hex(0x2D2925).setFill()
+        pin.fill()
+        context.setShadow(offset: .zero, blur: 0, color: nil)
+
+        context.saveGState()
+        pin.addClip()
+        PSTheme.hex(0x45413A).setFill()
+        NSRect(x: rect.minX, y: rect.maxY - 10, width: rect.width, height: 10).fill()
+        let lines: [(offset: CGFloat, width: CGFloat, color: UInt32)] = [
+            (18, 39, 0x8D8174), (25, 51, 0xFF9369), (32, 23, 0x8D8174)
+        ]
+        for (offset, width, color) in lines {
+            PSTheme.hex(color).setFill()
+            let line = NSRect(x: rect.minX + 9, y: rect.maxY - offset, width: width, height: 3)
+            NSBezierPath(roundedRect: line, xRadius: 1.5, yRadius: 1.5).fill()
+        }
+        context.restoreGState()
+
+        if showsBorder {
+            PSTheme.hex(0x86796A).setStroke()
+            pin.stroke()
+        }
+        context.endTransparencyLayer()
+        context.restoreGState()
+    }
+
+    override func viewDidChangeEffectiveAppearance() {
+        super.viewDidChangeEffectiveAppearance()
+        needsDisplay = true
     }
 }
 
@@ -1149,6 +1338,7 @@ private final class SidebarNavButton: NSButton {
     var isSelected = false {
         didSet {
             guard isSelected != oldValue else { return }
+            setAccessibilitySelected(isSelected)
             needsDisplay = true
         }
     }
@@ -1160,11 +1350,11 @@ private final class SidebarNavButton: NSButton {
         super.init(frame: .zero)
         isBordered = false
         bezelStyle = .regularSquare
-        focusRingType = .none
+        focusRingType = .exterior
         setButtonType(.momentaryChange)
         self.title = ""
         translatesAutoresizingMaskIntoConstraints = false
-        heightAnchor.constraint(equalToConstant: 34).isActive = true
+        heightAnchor.constraint(equalToConstant: 40).isActive = true
         setAccessibilityRole(.button)
         setAccessibilityLabel(title)
     }
@@ -1200,12 +1390,15 @@ private final class SidebarNavButton: NSButton {
         if isSelected {
             PSTheme.accentSoft.setFill()
             NSBezierPath(roundedRect: bounds, xRadius: 9, yRadius: 9).fill()
+            PSTheme.accent.setFill()
+            let marker = NSRect(x: 0, y: (bounds.height - 18) / 2, width: 3, height: 18)
+            NSBezierPath(roundedRect: marker, xRadius: 1.5, yRadius: 1.5).fill()
         } else if isHovering {
             PSTheme.hoverFill.setFill()
             NSBezierPath(roundedRect: bounds, xRadius: 9, yRadius: 9).fill()
         }
 
-        let tint: NSColor = isSelected ? PSTheme.accent : (isHovering ? PSTheme.textPrimary : PSTheme.textSecondary)
+        let tint: NSColor = isSelected ? PSTheme.accentText : (isHovering ? PSTheme.textPrimary : PSTheme.textSecondary)
         if let image = Self.symbolImage(symbolName, color: tint) {
             let imageSize = image.size
             let iconRect = NSRect(
@@ -1226,6 +1419,17 @@ private final class SidebarNavButton: NSButton {
             at: NSPoint(x: 38, y: (bounds.height - textSize.height) / 2),
             withAttributes: attributes
         )
+    }
+
+    override var focusRingMaskBounds: NSRect { bounds }
+
+    override func drawFocusRingMask() {
+        NSBezierPath(roundedRect: bounds, xRadius: 9, yRadius: 9).fill()
+    }
+
+    override func viewDidChangeEffectiveAppearance() {
+        super.viewDidChangeEffectiveAppearance()
+        needsDisplay = true
     }
 
     private static func symbolImage(_ name: String, color: NSColor) -> NSImage? {
@@ -1299,7 +1503,7 @@ private final class PermissionDotView: NSView {
 
 // MARK: - App 图标块
 
-/// 圆角 App 图标（侧边栏 56pt / 关于页 64pt）。
+/// 圆角 App 图标（侧边栏 44pt / 关于页 64pt）。
 @MainActor
 private final class AppIconWellView: NSView {
     private let size: CGFloat
@@ -1387,7 +1591,7 @@ private final class SettingsRootView: NSView {
         PSTheme.sidebarBackground.setFill()
         sidebarRect.fill()
 
-        PSTheme.separator.setFill()
+        PSTheme.cardBorder.setFill()
         NSRect(x: PSTheme.sidebarWidth - 1, y: 0, width: 1, height: bounds.height).fill()
     }
 

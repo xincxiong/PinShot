@@ -17,15 +17,15 @@ enum PSTheme {
     static let separator = dynamic(light: hex(0xEDEAE4), dark: hex(0x302C27))
 
     static let textPrimary = dynamic(light: hex(0x1D1B18), dark: hex(0xF2EFE9))
-    static let textSecondary = dynamic(light: hex(0x75716A), dark: hex(0xA9A297))
+    static let textSecondary = dynamic(light: hex(0x6C675F), dark: hex(0xB0A99F))
     static let textTertiary = dynamic(light: hex(0x99948B), dark: hex(0x7E776C))
 
     /// 信号橙：选中态、主按钮、强调数字
     static let accent = dynamic(light: hex(0xE8551F), dark: hex(0xFF7A45))
-    static let accentHover = dynamic(light: hex(0xD4470F), dark: hex(0xFF8F62))
+    static let accentText = dynamic(light: hex(0xAA3912), dark: hex(0xFF9369))
     /// 主按钮填充：两种外观下都用同一深橙，保证白字对比度
-    static let accentFill = hex(0xE8551F)
-    static let accentFillHover = hex(0xD4470F)
+    static let accentFill = hex(0xBA4216)
+    static let accentFillHover = hex(0xA73912)
     static let accentSoft = dynamic(light: hex(0xE8551F).withAlphaComponent(0.12), dark: hex(0xFF7A45).withAlphaComponent(0.16))
 
     static let keycapBackground = dynamic(light: hex(0xF0EDE7), dark: hex(0x2B2823))
@@ -60,13 +60,13 @@ enum PSTheme {
     // MARK: - 尺寸
 
     static let settingsWindowSize = NSSize(width: 820, height: 600)
-    static let sidebarWidth: CGFloat = 220
-    static let contentInset: CGFloat = 32
+    static let sidebarWidth: CGFloat = 186
+    static let contentInset: CGFloat = 34
     static let cardRadius: CGFloat = 14
     static let controlRadius: CGFloat = 8
     static let rowHeight: CGFloat = 50
     static let cardPadding: CGFloat = 18
-    static let sectionSpacing: CGFloat = 22
+    static let sectionSpacing: CGFloat = 16
 
     // MARK: - 颜色工具
 
@@ -110,7 +110,7 @@ enum PSTheme {
     }
 
     static func rowSubtitle(_ string: String) -> NSTextField {
-        label(string, font: text(11), color: textSecondary)
+        label(string, font: text(12), color: textSecondary)
     }
 
     static func caption(_ string: String) -> NSTextField {
@@ -118,29 +118,34 @@ enum PSTheme {
     }
 
     /// 面板大标题（侧边栏导航对应页的标题）
-    static func paneHeader(title: String, subtitle: String) -> NSView {
-        let titleLabel = label(title, font: display(22, weight: .semibold), color: textPrimary)
-        let subtitleLabel = label(subtitle, font: text(12), color: textSecondary)
-        let stack = NSStackView(views: [titleLabel, subtitleLabel])
+    static func paneHeader(title: String, subtitle: String?) -> NSView {
+        let titleLabel = label(title, font: display(30, weight: .semibold), color: textPrimary)
+        titleLabel.setAccessibilityRole(.heading)
+        let stack = NSStackView(views: [titleLabel])
         stack.orientation = .vertical
         stack.alignment = .leading
         stack.spacing = 4
         stack.translatesAutoresizingMaskIntoConstraints = false
+        if let subtitle {
+            stack.addArrangedSubview(label(subtitle, font: text(13), color: textSecondary))
+        }
         return stack
     }
 
-    /// 卡片内的小标题（图标 + 12pt 半粗）
-    static func cardTitle(symbol: String, title: String) -> NSView {
+    /// 设置卡片的小标题
+    static func cardTitle(symbol: String, title: String, emphasized: Bool) -> NSView {
+        let tint = emphasized ? accentText : textPrimary
         let icon = NSImageView()
         icon.image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)
-        icon.contentTintColor = textSecondary
-        icon.symbolConfiguration = NSImage.SymbolConfiguration(pointSize: 12, weight: .medium)
+        icon.contentTintColor = emphasized ? tint : textSecondary
+        icon.symbolConfiguration = NSImage.SymbolConfiguration(pointSize: 14, weight: .medium)
         icon.translatesAutoresizingMaskIntoConstraints = false
-        let textLabel = label(title, font: self.text(12, weight: .semibold), color: textSecondary)
+        let textLabel = label(title, font: self.text(13, weight: .semibold), color: tint)
+        textLabel.setAccessibilityRole(.heading)
         let stack = NSStackView(views: [icon, textLabel])
         stack.orientation = .horizontal
         stack.alignment = .centerY
-        stack.spacing = 6
+        stack.spacing = 8
         stack.translatesAutoresizingMaskIntoConstraints = false
         return stack
     }

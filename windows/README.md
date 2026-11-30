@@ -52,7 +52,7 @@ windows/
 
 ## 开发运行
 
-要求：Node.js ≥ 18（开发时使用 Node 22 验证）、Windows 10/11 x64（运行时）。
+要求：Node.js ≥ 22.12、Windows 10/11 x64（运行时）。
 
 ```bash
 cd windows
@@ -85,7 +85,6 @@ npx electron-packager . PinShot \
   --platform=win32 --arch=x64 \
   --out=dist --overwrite \
   --icon=assets/icon.ico \
-  --app-version=1.0.0 \
   --asar --prune \
   --win32metadata.CompanyName=PinShot \
   --win32metadata.FileDescription=PinShot \

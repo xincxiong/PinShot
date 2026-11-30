@@ -8,7 +8,7 @@
 >
 官网：https://xincxiong.github.io/PinShot/ · 最新版本：[Releases](https://github.com/xincxiong/PinShot/releases)
 
-**Windows 版（Beta）**：Electron 便携版，见 [`windows/`](windows/)；下载 [PinShot 1.0.0 for Windows](https://github.com/xincxiong/PinShot/releases/tag/v1.0.0-windows)。
+**Windows 版（Beta）**：Electron 便携版，见 [`windows/`](windows/)；下载 [PinShot 1.1.0 for Windows](https://github.com/xincxiong/PinShot/releases/download/v1.4.0/PinShot-1.1.0-windows-x64.zip)。
 
 > **English**: PinShot is a native macOS screenshot pinboard — region capture, annotation, resizable pinned windows, floating/desktop placement, auto-hide and clipboard pinning. No dependencies, no Dock icon.
 
@@ -74,12 +74,12 @@ PinShot 有一套自己的视觉语言（**Capture instrument**）：暖石墨�
 ## 安装
 
 直接下载（macOS 14+ / Apple Silicon）：
-[DMG](https://github.com/xincxiong/PinShot/releases/download/v1.3.1/PinShot-1.3.1-macOS-arm64.dmg) ·
-[ZIP](https://github.com/xincxiong/PinShot/releases/download/v1.3.1/PinShot-1.3.1-macOS-arm64.zip) ·
-[版本说明](https://github.com/xincxiong/PinShot/releases/tag/v1.3.1)
+[DMG](https://github.com/xincxiong/PinShot/releases/download/v1.4.0/PinShot-1.4.0-macOS-arm64.dmg) ·
+[ZIP](https://github.com/xincxiong/PinShot/releases/download/v1.4.0/PinShot-1.4.0-macOS-arm64.zip) ·
+[版本说明](https://github.com/xincxiong/PinShot/releases/tag/v1.4.0)
 
 Windows 10/11 x64（Beta）：
-[ZIP](https://github.com/xincxiong/PinShot/releases/download/v1.0.0-windows/PinShot-1.0.0-windows-x64.zip) ·
+[ZIP](https://github.com/xincxiong/PinShot/releases/download/v1.4.0/PinShot-1.1.0-windows-x64.zip) ·
 [Windows 说明](windows/README.md)
 
 ### Windows 版

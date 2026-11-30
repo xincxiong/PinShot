@@ -504,7 +504,6 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
 
     private func makeCaptureWorkflow() -> NSView {
         let title = PSTheme.label("截图流程", font: PSTheme.text(13, weight: .semibold), color: PSTheme.textPrimary)
-        title.setAccessibilityRole(.heading)
         let tiles = horizontalStack([
             makeWorkflowTile(symbol: "viewfinder", title: "框选区域", subtitle: "拖动框选，Esc 取消"),
             makeWorkflowTile(symbol: "pencil", title: "添加标注", subtitle: "用箭头、矩形或高亮标记"),

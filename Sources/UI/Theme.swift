@@ -120,7 +120,6 @@ enum PSTheme {
     /// 面板大标题（侧边栏导航对应页的标题）
     static func paneHeader(title: String, subtitle: String?) -> NSView {
         let titleLabel = label(title, font: display(30, weight: .semibold), color: textPrimary)
-        titleLabel.setAccessibilityRole(.heading)
         let stack = NSStackView(views: [titleLabel])
         stack.orientation = .vertical
         stack.alignment = .leading
@@ -141,7 +140,6 @@ enum PSTheme {
         icon.symbolConfiguration = NSImage.SymbolConfiguration(pointSize: 14, weight: .medium)
         icon.translatesAutoresizingMaskIntoConstraints = false
         let textLabel = label(title, font: self.text(13, weight: .semibold), color: tint)
-        textLabel.setAccessibilityRole(.heading)
         let stack = NSStackView(views: [icon, textLabel])
         stack.orientation = .horizontal
         stack.alignment = .centerY

@@ -1,41 +1,27 @@
-# PinShot · macOS 截图挂件
+<img src="docs/images/app-icon.png" width="88" height="88" alt="PinShot 动漫熊猫图标">
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![macOS 14+](https://img.shields.io/badge/macOS-14%2B-black?logo=apple)](https://www.apple.com/macos/)
+# PinShot · 截图与贴图
 
-> 一键框选截图，直接钉在屏幕上：可以标注、调整大小、浮于最上层或挂在桌面，鼠标移开自动淡出。
-> 常驻菜单栏、无 Dock 图标、原生 AppKit，不依赖任何第三方库。
->
-官网：https://xincxiong.github.io/PinShot/ · 最新版本：[Releases](https://github.com/xincxiong/PinShot/releases)
+把截图钉在屏幕上，方便对照文档、设计稿或聊天记录。框选后可以添加标注，按 Enter 完成贴图。鼠标移开时，置顶贴图可以自动淡出，移回即可恢复。
 
-**Windows 版（Beta）**：Electron 便携版，见 [`windows/`](windows/)；下载 [PinShot 1.2.0 for Windows](https://github.com/xincxiong/PinShot/releases/download/v1.5.0/PinShot-1.2.0-windows-x64.zip)。
+[官网](https://xincxiong.github.io/PinShot/) · [v1.5.0 发布说明](https://github.com/xincxiong/PinShot/releases/tag/v1.5.0) · [MIT 许可证](LICENSE)
 
-> **English**: PinShot is a native macOS screenshot pinboard — region capture, annotation, resizable pinned windows, floating/desktop placement, auto-hide and clipboard pinning. No dependencies, no Dock icon.
+| 平台 | 下载 | 默认截图贴图快捷键 |
+| --- | --- | --- |
+| macOS 14+ · Apple Silicon | [1.5.0 DMG](https://github.com/xincxiong/PinShot/releases/download/v1.5.0/PinShot-1.5.0-macOS-arm64.dmg) · [ZIP](https://github.com/xincxiong/PinShot/releases/download/v1.5.0/PinShot-1.5.0-macOS-arm64.zip) | `⇧⌘2` |
+| Windows 10/11 · x64 | [1.2.0 Beta 便携 ZIP](https://github.com/xincxiong/PinShot/releases/download/v1.5.0/PinShot-1.2.0-windows-x64.zip) | `Ctrl+Shift+2` |
 
-```
-⇧⌘2  →  拖动框选  →  松手，截图变成置顶挂件  →  鼠标移开自动淡出，扫过即恢复
-```
+macOS 版常驻菜单栏，支持 OCR、滚动截图和 GIF 录制。Windows Beta 常驻系统托盘，支持区域截图、标注、剪贴板贴图和自动隐藏。[Windows 功能与快捷键](windows/README.md)
 
-![框选截图](docs/images/selection-overlay.png)
+## 新版设置
 
-| 四角缩放 + 尺寸徽标 | 挂在桌面（工具栏可切换） |
+打开「截图」可以查看全局快捷键。打开「贴图」可以并排预览正常显示和淡出后的效果，再决定可见度。两端均支持浅色与深色外观，下图来自 Windows 1.2.0 Beta 设置界面。
+
+| 截图快捷键 · 浅色 | 贴图淡出预览 · 深色 |
 | --- | --- |
-| ![缩放](docs/images/pin-resize.png) | ![挂桌面](docs/images/pin-desktop.png) |
+| ![浅色设置中的三个全局快捷键](docs/images/web/windows-capture-light.png) | ![深色设置中的贴图可见度对比](docs/images/web/windows-pin-dark.png) |
 
-| 贴图挂件（悬停工具栏） | 设置窗口（侧边栏） |
-| --- | --- |
-| ![贴图挂件](docs/images/web/pin-real.jpg) | ![设置](docs/images/settings.png) |
-
-| 标注编辑器 | 首次引导 |
-| --- | --- |
-| ![标注编辑器](docs/images/web/annotation-real.jpg) | ![首次引导](docs/images/onboarding.png) |
-
-| 权限引导 | 菜单栏 |
-| --- | --- |
-| ![权限引导](docs/images/permission.png) | 菜单栏提供截图、隐藏全部、放置模式、设置与权限入口 |
-
-
-## 功能
+## macOS 功能
 
 - **框选截图即贴图**：冻结帧框选（截图里不会出现遮罩），Shift 约束正方形，Retina 原生像素，多显示器支持。
 - **Shottr 风格截图模式**：窗口列表选择截图、全屏截图、3/5/10 秒延时截图、重复上次框选区域、**滚动截图（自动拼接长图，无辅助功能权限时手动滚动兜底）**。
@@ -48,45 +34,20 @@
 - **快捷键**：截图并贴图 `⇧⌘2`、截图并复制 `⇧⌘1`，可在设置中重新录制。
 - **开机启动 / 设置持久化 / 权限引导**：全部在菜单栏里完成。
 
-## 标注编辑器
+## macOS 标注编辑器
 
 框选完成后自动进入标注编辑器：画笔 / 直线 / 箭头 / 矩形 / 高亮 / 橡皮擦，6 色板、3 档粗细、撤销重做；`Enter` 直接完成贴图，也可复制或保存 PNG。标注结果以原生像素合成，Retina 下依然清晰。
 
 - 快捷键：`P` 画笔、`L` 直线、`A` 箭头、`R` 矩形、`H` 高亮、`E` 橡皮擦、`T` 文字、`N` 序号、`B` 模糊；`⌘Z` / `⇧⌘Z` 撤销重做；`⌘C` 复制、`⌘S` 保存、`Enter` 完成、`Esc` 取消。
 - 设计说明：[docs/ANNOTATION-DESIGN.md](docs/ANNOTATION-DESIGN.md)
 
-## 界面设计
-
-设置采用 macOS 风格的侧栏与分组列表，蓝色标记当前选择，绿色开关表示已启用。应用支持浅色和深色外观。
-
-**动漫熊猫图标**以靛蓝底色搭配橙色图钉。macOS、Windows 和官网共用同一张[图标原画](docs/images/app-icon.png)。在 macOS 上运行 `swift scripts/make-icon.swift` 可重新生成 ICNS。
-
-<img src="docs/images/app-icon.png" width="96" alt="PinShot App 图标">
-
-- 设计说明：[docs/UI-REDESIGN.md](docs/UI-REDESIGN.md)
-- 设计系统代码：`Sources/UI/Theme.swift`（颜色 / 字体 / 尺寸 / 卡片）与 `Sources/UI/Controls.swift`（开关 / 滑杆 / 按钮 / 键帽）
-- 浅色 / 深色自动适配；设置窗口 820×600 侧边栏布局，首次引导与权限引导为自绘卡片窗口。
-
-| 截图页 | 贴图页（浅色） | 深色 |
-| --- | --- | --- |
-| ![截图页](docs/images/settings-capture.png) | ![贴图页](docs/images/settings-pin.png) | ![深色](docs/images/settings-dark.png) |
-
 ## 安装
 
-直接下载（macOS 14+ / Apple Silicon）：
-[DMG](https://github.com/xincxiong/PinShot/releases/download/v1.5.0/PinShot-1.5.0-macOS-arm64.dmg) ·
-[ZIP](https://github.com/xincxiong/PinShot/releases/download/v1.5.0/PinShot-1.5.0-macOS-arm64.zip) ·
-[版本说明](https://github.com/xincxiong/PinShot/releases/tag/v1.5.0)
+**macOS** 打开 DMG，将 PinShot 拖到「应用程序」，再启动。首次截图需按系统提示授予屏幕录制权限，并退出后重新打开应用。
 
-Windows 10/11 x64（Beta）：
-[ZIP](https://github.com/xincxiong/PinShot/releases/download/v1.5.0/PinShot-1.2.0-windows-x64.zip) ·
-[Windows 说明](windows/README.md)
+**Windows** 完整解压便携 ZIP，在解压目录中运行 `PinShot.exe`。右键单击系统托盘中的熊猫图标即可打开设置。
 
-### Windows 版
-
-`windows/` 是用 Electron 实现的 Windows MVP，包含托盘、区域截图、标注、贴图、自动隐藏与设置；运行与交叉打包见 [`windows/README.md`](windows/README.md)。Windows 版为 Beta：未签名、桌面模式为近似实现，暂不含安装器与自启。
-
-### 从源码构建（本机没有 Xcode 也可以）
+### 从源码构建 macOS 版
 
 要求：macOS 14+、Command Line Tools（`xcode-select --install`）。
 
@@ -99,7 +60,7 @@ make install      # 安装到 ~/Applications（之后 open ~/Applications/PinSho
 
 构建脚本用 `swiftc` + Makefile 直接组装 `.app` 并 ad-hoc 签名，不需要 SwiftPM / Xcode 工程。
 
-### 首次使用
+### macOS 首次使用
 
 1. 启动后菜单栏出现 📌；
 2. 按 `⇧⌘2`，系统会弹出「屏幕录制」授权 —— 前往「系统设置 → 隐私与安全性 → 屏幕录制」勾选 PinShot；
@@ -107,7 +68,7 @@ make install      # 安装到 ~/Applications（之后 open ~/Applications/PinSho
 
 > 首次运行会有一个简短的使用引导。
 
-## 使用
+## macOS 操作速查
 
 | 操作 | 行为 |
 | --- | --- |
@@ -124,41 +85,27 @@ make install      # 安装到 ~/Applications（之后 open ~/Applications/PinSho
 | 方向键 | 1pt 微调（`⇧` + 方向键 10pt） |
 | 标注编辑器 | 画笔/直线/箭头/矩形/高亮/橡皮擦，`⌘Z` 撤销、`Enter` 完成、`Esc` 取消 |
 | `Shift` 拖拽框选 | 约束为正方形选区 |
-| 菜单栏「窗口截图 / 全屏截图」 | 当前前台窗口 / 鼠标所在显示器整屏 |
+| 菜单栏「窗口截图 / 全屏截图」 | 选择一个窗口截图 / 截取鼠标所在显示器整屏 |
 | 菜单栏「延时截图」 | 3 / 5 / 10 秒后开始框选 |
 | 菜单栏「重复上次区域」 | 复现上一次框选位置 |
 | 标注更多工具 | `T` 文字 · `N` 序号 · `B` 模糊 · `G` 聚光灯 · `I` 取色 · `M` 测量 · `Z` 放大镜 |
 | 分享 | `⇧⌘S`（编辑器 / 贴图），或工具栏分享按钮 |
 | 录制 GIF | `⌃⌥⌘G`（或菜单栏）→ 框选；RETURN 停止，ESC 取消 |
 | 菜单栏「滚动截图」 | 框选后可识别滚动区域，自动拼接长图；无辅助功能权限时提示手动滚动 |
-| 菜单栏「窗口截图」 | 弹出窗口列表，选择任意窗口截图 |
-| 四角拖拽 | 等比缩放，拖拽时显示尺寸徽标 |
 | `⌘T` / 底部「识别文字」 | 离线 OCR，识别结果可直接复制（贴图工具栏也有） |
-| `Shift` 拖拽框选 | 约束为正方形选区 |
-| 菜单栏「窗口截图 / 全屏截图」 | 当前前台窗口 / 鼠标所在显示器整屏 |
-| 菜单栏「延时截图」 | 3 / 5 / 10 秒后开始框选 |
-| 菜单栏「重复上次区域」 | 复现上一次框选位置 |
-| 标注更多工具 | `T` 文字 · `N` 序号 · `B` 模糊 · `G` 聚光灯 · `I` 取色 · `M` 测量 · `Z` 放大镜 |
-| 分享 | `⇧⌘S`（编辑器 / 贴图），或工具栏分享按钮 |
-| 录制 GIF | `⌃⌥⌘G`（或菜单栏）→ 框选；RETURN 停止，ESC 取消 |
-| 菜单栏「滚动截图」 | 框选后可识别滚动区域，自动拼接长图；无辅助功能权限时提示手动滚动 |
-| 菜单栏「窗口截图」 | 弹出窗口列表，选择任意窗口截图 |
-| 四角拖拽 | 等比缩放，拖拽时显示尺寸徽标 |
-| `⌘T` / 底部「识别文字」 | 离线 OCR，识别结果可直接复制（贴图工具栏也有） |
-| 贴图工具栏 🖥 | 切换「浮于最上层 / 挂在桌面」 |
 | 从剪贴板贴图 | 用 `⇧⌃⌘4`/`⇧⌃⌘3` 系统截图复制到剪贴板，再从菜单选择「从剪贴板贴图…」 |
 | 菜单栏 📌 | 截图、隐藏全部、自动隐藏开关、设置、权限、使用引导、退出 |
 
 自动隐藏的默认参数：鼠标离开 **2 秒** 后淡出到 **12%** 透明度并点击穿透；鼠标扫回原位 **0.18 秒** 内恢复。可在设置里调延迟、透明度，或切换「完全隐藏」「暂停自动隐藏」。
 
-## 设置
+## macOS 设置
 
 菜单栏 →「设置…」（`⌘,`）。设置窗口采用侧边栏导航，分四页：
 
-- **截图**：两个快捷键行内录制（键帽实时预览，ESC 取消，冲突用行内红字提示）
-- **贴图**：自动隐藏开关 / 延迟滑杆 / 幽灵透明度滑杆 / 完全隐藏 / 隐藏时点击穿透；外观（边框、阴影）
+- **截图**：可更改截图贴图、截图复制快捷键，也可查看 GIF 录制快捷键
+- **贴图**：自动隐藏开关 / 隐藏延迟 / 淡出后可见度与实时预览 / 完全隐藏 / 隐藏时点击穿透；外观（边框、阴影）
 - **启动与权限**：登录时自动启动、屏幕录制权限状态与一键跳转 / 重新检查、恢复默认设置
-- **关于**：版本、快捷键、设计与实现说明
+- **关于**：版本和常用快捷键
 
 所有开关、滑杆、按钮都是自绘控件，深浅色一致；窗口只保留关闭按钮，可拖动空白处移动。
 
@@ -167,16 +114,13 @@ make install      # 安装到 ~/Applications（之后 open ~/Applications/PinSho
 截图必须获得 macOS 的「屏幕录制」权限（TCC），这是系统强制要求，与签名方式无关。
 
 - 授权后**必须重启 PinShot** 才会生效；若出现黑屏/旧画面，先退出重开。
-- 本机无开发者证书，构建使用 ad-hoc 签名。**重新 `make build` 后签名会变化，系统可能要求重新授权**：到「系统设置 → 隐私与安全性 → 屏幕录制」删除旧的 PinShot 条目（− 号），再重新添加 / 重新勾选。
-- 固定安装路径（推荐 `make install` 到 `~/Applications/PinShot.app`）可以减少 TCC 重复授权。
-- 本版本改为**跨构建稳定的签名 requirement**（`designated => identifier "com.kuxin.pinshot"`），正常情况下重新 `make build` 不会再让屏幕录制授权失效；若仍遇到失效，按上面的「删除旧条目 → 重新添加当前 App」处理一次。
+- 构建脚本使用 ad-hoc 签名，并固定应用标识。使用同一安装路径（例如通过 `make install` 安装到 `~/Applications/PinShot.app`）有助于保留授权。
 - 修改「屏幕录制」列表时 macOS 会要求 Touch ID 或密码验证，请先通过验证。
 - 如果遇到「开关已打开但仍提示未授权」的陈旧 TCC 条目，运行一次：
   ```bash
   ./scripts/reset-screen-permission.sh
   ```
   它会重置本 App 的屏幕录制授权并重新打开应用；之后按 ⇧⌘2 重新授权即可。
-- **每次重新 `make build` 后 ad-hoc 签名都会变化，大概率需要重新授权一次**（UI 改版后的本次构建就是这样）；这是开发期签名机制，不是应用 bug。
 - **如果系统设置里 PinShot 开关已经打开，但 PinShot 仍提示未授权**：说明旧的授权条目和当前构建不匹配。到「屏幕录制」列表里选中 PinShot 点「−」删除，再点「+」选择 `PinShot/build/PinShot.app`（或把 App 拖进列表）重新勾选，然后重启 PinShot。新版权限引导内置了「重新检查」和「授权无效？查看重新授权步骤」，可以按提示操作。
 
 ## 开发
@@ -208,7 +152,8 @@ Sources/
 Tests/         纯逻辑单元测试
 Resources/     Info.plist、AppIcon.icns
 scripts/       构建 / 类型检查 / 测试 / 图标生成
-docs/          设计文档、验收报告、界面图
+docs/          GitHub Pages 官网、设计文档与界面图
+windows/       Windows 托盘应用、设置界面与便携版打包脚本
 ```
 
 ### 调试启动参数（不影响正常使用）
@@ -225,15 +170,13 @@ build/PinShot.app/Contents/MacOS/PinShot --open-menu                   # 启动�
 
 - 验收结果与待人工清单：[docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)
 
-## 已知限制
+## macOS 已知限制
 
 - 一次拖拽只能在一个屏幕内框选（跨屏选择暂不支持）。
 - 贴图不跨启动持久化（退出应用即关闭）。
 - 挂件宽度小于约 130pt 时放不下悬浮工具栏（改用右键菜单 / 键盘）。
 - 滚轮落在挂件上不会转发给下层应用。
 - 挂在桌面的贴图位于普通窗口下方，需要先显示桌面或移开窗口才能看到；桌面模式下自动隐藏暂时关闭。
-- 窗口/控件级截图、滚动截图、OCR 暂未实现（设计文档中有后续规划）。
-- 标注编辑器暂不支持文字、马赛克、序号等工具；如需可后续扩展。
 
 ## 贡献
 

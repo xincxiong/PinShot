@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PinShot — 截图之后，别让它消失</title>
-<meta name="description" content="PinShot 是 macOS 菜单栏里的截图挂件：框选、标注、OCR、滚动截图、背景板；浮在窗口之上或挂在桌面，鼠标离开自动淡出。开源、原生 AppKit、无第三方依赖。">
+<title>PinShot · macOS 与 Windows 截图贴图工具</title>
+<meta name="description" content="PinShot 支持框选、标注和置顶贴图。下载 macOS 1.5.0 或 Windows 1.2.0 Beta，查看新版设置和贴图淡出效果。">
 <link rel="canonical" href="https://xincxiong.github.io/PinShot/">
-<meta name="theme-color" content="#171a1d">
+<meta name="theme-color" content="#f5f5f7">
 <meta property="og:type" content="website">
-<meta property="og:title" content="PinShot — 截图之后，别让它消失">
-<meta property="og:description" content="macOS 截图挂件：框选、标注、OCR、滚动截图、背景板，自动隐藏。">
+<meta property="og:title" content="PinShot · macOS 与 Windows 截图贴图工具">
+<meta property="og:description" content="PinShot 支持框选、标注和置顶贴图。下载 macOS 1.5.0 或 Windows 1.2.0 Beta，查看新版设置和贴图淡出效果。">
 <meta property="og:url" content="https://xincxiong.github.io/PinShot/">
-<meta property="og:image" content="images/app-icon.png">
+<meta property="og:image" content="https://xincxiong.github.io/PinShot/images/app-icon.png">
 <link rel="icon" href="images/app-icon.png">
 <link rel="apple-touch-icon" href="images/app-icon.png">
 <link rel="stylesheet" href="style.css">
@@ -39,55 +39,27 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <div class="release-pill"><span class="status-dot"></span>1.5.0 已发布 · 苹果风格设置 / 动漫熊猫图标</div>
-        <p class="meta">macOS 14+ · Windows 10/11 · 开源 · MIT</p>
-        <h1 id="hero-title">截图之后，<br><span class="outline">别让它消失。</span></h1>
-        <p class="lede">PinShot 把框选截图变成一块随手可用的挂件：可以标注、识别文字、缩放，浮在窗口之上，或像便签一样挂在桌面。鼠标移开自动淡出，扫回原处立刻恢复。</p>
+        <img class="hero-icon" src="images/app-icon.png" width="80" height="80" alt="PinShot 动漫熊猫图标">
+        <h1 id="hero-title">把截图钉在<br>屏幕上。</h1>
+        <p class="lede">框选一块屏幕，标出重点，按 Enter 贴在手边。需要看下面的窗口时，移开鼠标，贴图就会淡出。</p>
         <div class="hero-actions">
-          <a class="btn-primary" href="https://github.com/xincxiong/PinShot/releases/download/v1.5.0/PinShot-1.5.0-macOS-arm64.dmg">下载 1.5.0</a>
-          <a class="text-link" href="https://github.com/xincxiong/PinShot" rel="noopener">在 GitHub 查看源码 <span aria-hidden="true">↗</span></a>
+          <a class="btn-primary" href="https://github.com/xincxiong/PinShot/releases/download/v1.5.0/PinShot-1.5.0-macOS-arm64.dmg">下载 macOS 版</a>
+          <a class="btn-secondary" href="https://github.com/xincxiong/PinShot/releases/download/v1.5.0/PinShot-1.2.0-windows-x64.zip">下载 Windows Beta</a>
         </div>
-        <dl class="facts">
-          <div><dt>⇧⌘2</dt><dd>截图并贴图</dd></div>
-          <div><dt>⇧⌘1</dt><dd>截图并复制</dd></div>
-          <div><dt>菜单栏常驻</dt><dd>没有 Dock 图标</dd></div>
-        </dl>
+        <a class="release-link" href="https://github.com/xincxiong/PinShot/releases/tag/v1.5.0">v1.5.0 更新说明 ↗</a>
       </div>
 
-      <div class="hero-board" aria-label="PinShot 界面截图">
-        <span class="crop tl" aria-hidden="true"></span>
-        <span class="crop tr" aria-hidden="true"></span>
-        <span class="crop bl" aria-hidden="true"></span>
-        <span class="crop br" aria-hidden="true"></span>
-
-        <figure class="pin-card pin-a">
-          <span class="pin-dot" aria-hidden="true"></span>
-          <img src="images/web/pin-real.jpg" alt="一张参考截图被 PinShot 钉在屏幕上，悬停显示工具栏" width="1600" height="1069">
-        </figure>
-        <figure class="pin-card pin-b">
-          <span class="pin-dot" aria-hidden="true"></span>
-          <img src="images/web/annotation-shottr.jpg" alt="PinShot 标注编辑器，画笔与颜色工具栏" width="1600" height="1201">
-        </figure>
-        <figure class="pin-card pin-c">
-          <span class="pin-dot" aria-hidden="true"></span>
-          <img src="images/settings.png" alt="PinShot 设置窗口" width="1640" height="1200">
-        </figure>
-        <img class="panda-stamp" src="images/app-icon.png" alt="" width="1024" height="1024">
-      </div>
+      <fieldset class="settings-preview">
+        <legend>Windows 1.2.0 Beta · 设置预览</legend>
+        <input id="show-capture" name="preview" type="radio" checked>
+        <label for="show-capture">截图 · 浅色</label>
+        <input id="show-pin" name="preview" type="radio">
+        <label for="show-pin">贴图 · 深色</label>
+        <figure class="capture-preview"><img src="images/web/windows-capture-light.png" width="860" height="620" alt="浅色设置中的截图快捷键与标注流程"></figure>
+        <figure class="pin-preview"><img src="images/web/windows-pin-dark.png" width="860" height="620" alt="深色设置中的正常贴图、淡出预览和可见度滑杆"></figure>
+      </fieldset>
     </div>
   </section>
-
-  <div class="ticker" aria-label="操作流程">
-    <div class="container ticker-inner">
-      <span class="key">⇧⌘2</span><span>框选</span>
-      <span class="arrow" aria-hidden="true">→</span><span class="key">A</span><span>标注</span>
-      <span class="arrow" aria-hidden="true">→</span><span>拖角缩放</span>
-      <span class="arrow" aria-hidden="true">→</span><span>OCR 取字</span>
-      <span class="arrow" aria-hidden="true">→</span><span>滚动截图</span>
-      <span class="arrow" aria-hidden="true">→</span><span>背景板</span>
-      <span class="arrow" aria-hidden="true">→</span><span>自动淡出</span>
-    </div>
-  </div>
 
   <section class="section" id="modes">
     <div class="container intro-grid">
@@ -97,7 +69,7 @@
       </div>
       <div class="intro-body">
         <p>需要在写代码时参考的文档，就浮在窗口最上层；不需要一直盯着看的参考图，就挂在桌面，像一张便签。</p>
-        <p>每个挂件都能单独切换，设置里还能选择新截图的默认放置方式。挂在桌面时自动隐藏暂停，移开窗口就能看到。截图入口还包括窗口选择、全屏、延时、重复上次区域与滚动截图。</p>
+        <p>每个挂件都能单独切换，设置里还能选择新截图的默认放置方式。挂在桌面时自动隐藏暂停，回到桌面时就能看到贴图。macOS 还支持窗口截图、全屏截图、延时截图、重复上次区域和滚动截图。</p>
       </div>
     </div>
 
@@ -112,7 +84,7 @@
         <div class="desktop-scene" role="img" aria-label="同一张截图作为桌面便签放在窗口下层">
           <img src="images/web/pin-real.jpg" alt="" width="1600" height="1069" loading="lazy" decoding="async">
         </div>
-        <p>放在桌面图标之上、普通窗口之下。工作窗口盖上来时它安静待着，回到桌面它就在那里。</p>
+        <p>macOS 可将贴图放在桌面图标之上、普通窗口之下。工作窗口盖上来时它安静待着，回到桌面它就在那里。</p>
       </article>
     </div>
   </section>
@@ -120,7 +92,7 @@
   <section class="section toolbox-section" id="toolbox">
     <div class="container toolbox-head">
       <div>
-        <p class="section-label">工具矩阵</p>
+        <p class="section-label">macOS 工具</p>
         <h2>截图之后，<br>还能做更多。</h2>
       </div>
       <p>从快速取字到长图拼接，从像素放大到干净导出；常用的那几件事，不需要再打开第二个 App。</p>
@@ -170,7 +142,7 @@
         <img src="images/web/annotation-shottr.jpg" alt="标注编辑器，包含画笔、直线、箭头、矩形、高亮和橡皮擦" width="1600" height="1201" loading="lazy" decoding="async">
       </figure>
       <div class="annot-copy">
-        <p class="section-label light">标注</p>
+        <p class="section-label light">macOS 标注</p>
         <h2>标注留在<br>截图里。</h2>
         <p>框选完成就直接进入标注编辑器，不用打开另一个 App。画笔、直线、箭头、矩形、高亮、橡皮擦之外，还有文字、序号、模糊/马赛克、聚光灯、取色、像素测量、放大镜/WCAG 对比度；六种颜色、三档粗细、撤销重做都在手边。</p>
         <p>按 <kbd>Enter</kbd> 完成并贴图；也可以 <kbd>⌘C</kbd> 复制、<kbd>⌘S</kbd> 存成 PNG，或 <kbd>⇧⌘S</kbd> 直接分享到 AirDrop / 信息 / 邮件。标注以原生像素合成，Retina 下依然清晰。打开编辑器时会自动离线识别截图文字与二维码，<kbd>⌘T</kbd> 打开结果面板直接复制；导出时可加纸白/石墨/纯白/信号橙背景板、圆角与阴影。</p>
@@ -222,9 +194,9 @@
       <div class="install-head">
         <div>
           <p class="section-label">首次使用</p>
-          <h2>三步，第一张挂件。</h2>
+          <h2>在 macOS 上开始截图</h2>
         </div>
-        <p class="install-aside">macOS 14+ / Apple Silicon；Windows 10/11 x64。macOS 安装包约 2.5 MB，Windows 便携包约 151 MB。</p>
+        <p class="install-aside">macOS 14+ / Apple Silicon；Windows 10/11 x64。Windows 版解压即可运行。</p>
       </div>
       <ol class="steps">
         <li class="step">
@@ -292,10 +264,10 @@
       <img src="images/app-icon.png" alt="PinShot 熊猫图标" width="48" height="48">
       <div>
         <strong>PinShot</strong>
-        <p>截图挂件 · 原生 AppKit · 无第三方依赖</p>
+        <p>macOS 菜单栏与 Windows 托盘截图工具</p>
       </div>
     </div>
-    <p class="footer-en" lang="en">A native macOS screenshot pinboard with annotation, resizing, floating or desktop placement, and auto-hide.</p>
+    <p class="footer-en" lang="en">Capture, annotate and pin screenshots on macOS and Windows.</p>
     <div class="footer-links">
       <a href="https://github.com/xincxiong/PinShot" rel="noopener">GitHub</a>
       <a href="https://github.com/xincxiong/PinShot/releases" rel="noopener">Releases</a>

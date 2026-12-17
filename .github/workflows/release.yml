@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: release-${{ github.ref }}
-  cancel-in-progress: ${{ github.event.before == 'aaf3c12b270e20b286820078cd41c2e7dc42ffc4' }}
+  cancel-in-progress: false
 
 jobs:
   prepare:

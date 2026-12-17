@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: release-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event.before == 'aaf3c12b270e20b286820078cd41c2e7dc42ffc4' }}
 
 jobs:
   prepare:
@@ -51,7 +51,7 @@ jobs:
 
   macos:
     needs: prepare
-    runs-on: macos-15
+    runs-on: macos-26
     env:
       VERSION: ${{ needs.prepare.outputs.macos_version }}
     steps:

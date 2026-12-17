@@ -37,7 +37,7 @@ body {
   flex-direction: column;
   gap: 24px;
   padding: 26px 14px 18px;
-  background: linear-gradient(155deg, var(--sidebar-bg), var(--content-bg));
+  background: linear-gradient(155deg, var(--sidebar-bg), var(--content-bg) 125%);
   border-right: 1px solid var(--card-border);
 }
 
@@ -113,8 +113,9 @@ svg {
 }
 
 .nav-item.active {
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  box-shadow: 0 1px 4px #0002;
   font-weight: 650;
 }
 
@@ -296,7 +297,8 @@ svg {
 .workflow-steps {
   display: grid;
   margin: 0;
-  padding: 4px 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 14px 0;
   list-style: none;
   border: 1px solid var(--card-border);
   border-radius: 12px;
@@ -305,14 +307,14 @@ svg {
 
 .workflow-steps li {
   display: grid;
-  grid-template-columns: 26px auto 1fr;
+  align-content: start;
   gap: 10px;
   align-items: center;
-  min-height: 42px;
+  padding: 0 14px;
 }
 
-.workflow-steps li + li { border-top: 1px solid var(--separator); }
-.workflow-steps .row-subtitle { margin: 0; text-align: right; }
+.workflow-steps li + li { border-left: 1px solid var(--separator); }
+.workflow-steps .row-subtitle { margin: 0; }
 .workflow-steps svg {
   width: 26px;
   height: 26px;
@@ -440,7 +442,7 @@ input:disabled {
 }
 
 .switch[aria-checked="true"] {
-  background: #248a48;
+  background: var(--accent-text);
 }
 
 .switch[aria-checked="true"]::after {
@@ -583,23 +585,34 @@ input:disabled {
   }
 }
 
-@media (max-width: 520px) {
-  .row,
-  .workflow-steps {
+@media (max-width: 680px) {
+  .workflow-steps { grid-template-columns: 1fr; padding: 0 14px; }
+  .workflow-steps li {
+    grid-template-columns: 26px auto 1fr;
+    padding: 10px 0;
     gap: 8px;
   }
+  .workflow-steps li + li { border-left: 0; border-top: 1px solid var(--separator); }
+  .workflow-steps .row-subtitle { text-align: right; }
+}
 
-  .workflow-steps {
-    grid-template-columns: 1fr;
+@media (max-width: 520px) {
+  .settings-window { flex-direction: column; }
+  .sidebar {
+    flex: none;
+    padding: 8px var(--pane-gutter);
+    border-right: 0;
+    border-bottom: 1px solid var(--separator);
   }
-
-  .row {
-    flex-wrap: wrap;
-  }
-
-  .row-text {
-    flex-basis: 100%;
-  }
+  .brand, .sidebar-footer { display: none; }
+  .nav { flex-direction: row; padding-right: 28px; }
+  .nav-item { min-height: 34px; gap: 5px; padding: 0 8px; }
+  .window-close { position: fixed; top: 9px; right: 10px; }
+  .content { min-height: 0; }
+  .pane-header { padding: 14px var(--pane-gutter) 10px; }
+  .pane-header h2 { font-size: 23px; }
+  .row { gap: 8px; flex-wrap: wrap; }
+  .keycaps, .slider-control { max-width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

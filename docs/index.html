@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PinShot · macOS 与 Windows 截图贴图工具</title>
-<meta name="description" content="PinShot 支持框选、标注和置顶贴图。下载 macOS 1.5.0 或 Windows 1.2.0 Beta，查看新版设置和贴图淡出效果。">
+<meta name="description" content="PinShot 支持框选、标注和置顶贴图。下载 macOS 1.6.0 或 Windows 1.3.0 Beta，查看新版设置和贴图淡出效果。">
 <link rel="canonical" href="https://xincxiong.github.io/PinShot/">
 <meta name="theme-color" content="#f5f5f7">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PinShot · macOS 与 Windows 截图贴图工具">
-<meta property="og:description" content="PinShot 支持框选、标注和置顶贴图。下载 macOS 1.5.0 或 Windows 1.2.0 Beta，查看新版设置和贴图淡出效果。">
+<meta property="og:description" content="PinShot 支持框选、标注和置顶贴图。下载 macOS 1.6.0 或 Windows 1.3.0 Beta，查看新版设置和贴图淡出效果。">
 <meta property="og:url" content="https://xincxiong.github.io/PinShot/">
 <meta property="og:image" content="https://xincxiong.github.io/PinShot/images/app-icon.png">
 <link rel="icon" href="images/app-icon.png">
@@ -22,7 +22,7 @@
     <a class="brand" href="#top" aria-label="PinShot 首页">
       <img src="images/app-icon.png" alt="" width="26" height="26">
       <span>PinShot</span>
-      <small>1.5.0</small>
+      <small>1.6.0</small>
     </a>
     <nav class="nav" aria-label="主导航">
       <a href="#modes">贴图</a>
@@ -39,25 +39,27 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <img class="hero-icon" src="images/app-icon.png" width="80" height="80" alt="PinShot 动漫熊猫图标">
-        <h1 id="hero-title">把截图钉在<br>屏幕上。</h1>
-        <p class="lede">框选一块屏幕，标出重点，按 Enter 贴在手边。需要看下面的窗口时，移开鼠标，贴图就会淡出。</p>
+        <img class="hero-icon" src="images/app-icon.png" width="80" height="80" alt="PinShot 熊猫抱着截图卡的图标">
+        <h1 id="hero-title">把截图钉在屏幕上。</h1>
+        <p class="lede">框选、标注，按 Enter 把截图留在手边。移开鼠标，贴图自动淡出，下方窗口随即可见。</p>
         <div class="hero-actions">
-          <a class="btn-primary" href="https://github.com/xincxiong/PinShot/releases/download/v1.5.0/PinShot-1.5.0-macOS-arm64.dmg">下载 macOS 版</a>
-          <a class="btn-secondary" href="https://github.com/xincxiong/PinShot/releases/download/v1.5.0/PinShot-1.2.0-windows-x64.zip">下载 Windows Beta</a>
+          <a class="btn-primary" href="https://github.com/xincxiong/PinShot/releases/download/v1.6.0/PinShot-1.6.0-macOS-arm64.dmg">下载 macOS 版</a>
+          <a class="btn-secondary" href="https://github.com/xincxiong/PinShot/releases/download/v1.6.0/PinShot-1.3.0-windows-x64.zip">下载 Windows Beta</a>
         </div>
-        <a class="release-link" href="https://github.com/xincxiong/PinShot/releases/tag/v1.5.0">v1.5.0 更新说明 ↗</a>
+        <a class="release-link" href="https://github.com/xincxiong/PinShot/releases/tag/v1.6.0">v1.6.0 更新说明 ↗</a>
       </div>
 
-      <fieldset class="settings-preview">
-        <legend>Windows 1.2.0 Beta · 设置预览</legend>
-        <input id="show-capture" name="preview" type="radio" checked>
-        <label for="show-capture">截图 · 浅色</label>
-        <input id="show-pin" name="preview" type="radio">
-        <label for="show-pin">贴图 · 深色</label>
-        <figure class="capture-preview"><img src="images/web/windows-capture-light.png" width="860" height="620" alt="浅色设置中的截图快捷键与标注流程"></figure>
-        <figure class="pin-preview"><img src="images/web/windows-pin-dark.png" width="860" height="620" alt="深色设置中的正常贴图、淡出预览和可见度滑杆"></figure>
-      </fieldset>
+      <div class="preview-stage">
+        <fieldset class="settings-preview">
+          <legend>Windows 1.3.0 Beta · 设置预览</legend>
+          <input id="show-capture" name="preview" type="radio" checked>
+          <label for="show-capture">截图 · 浅色</label>
+          <input id="show-pin" name="preview" type="radio">
+          <label for="show-pin">贴图 · 深色</label>
+          <figure class="capture-preview"><img src="images/web/windows-capture-light.png" width="860" height="620" alt="浅色设置中的截图快捷键与标注流程"></figure>
+          <figure class="pin-preview"><img src="images/web/windows-pin-dark.png" width="860" height="620" alt="深色设置中的正常贴图、淡出预览和可见度滑杆"></figure>
+        </fieldset>
+      </div>
     </div>
   </section>
 
@@ -215,7 +217,7 @@
           <p>按引导授予权限，完成后退出并重新打开。按 <kbd>⇧⌘2</kbd> 框选第一张截图。</p>
         </li>
       </ol>
-      <p class="windows-note"><strong>Windows 用户：</strong>下载 ZIP 后解压，直接运行 <code>PinShot.exe</code>；首次启动 SmartScreen 提示时选择「更多信息 → 仍要运行」。详见 <a href="https://github.com/xincxiong/PinShot/releases/tag/v1.5.0" rel="noopener">Windows Beta 说明</a>。</p>
+      <p class="windows-note"><strong>Windows 用户：</strong>下载 ZIP 后解压，直接运行 <code>PinShot.exe</code>；首次启动 SmartScreen 提示时选择「更多信息 → 仍要运行」。详见 <a href="https://github.com/xincxiong/PinShot/releases/tag/v1.6.0" rel="noopener">Windows Beta 说明</a>。</p>
       <details class="gatekeeper">
         <summary>提示“无法验证开发者”怎么办？</summary>
         <p>在 Applications 中右键 PinShot.app →「打开」，再确认打开。如果仍然被系统拦截，在终端执行：</p>
@@ -230,29 +232,29 @@
         <p class="section-label light">下载</p>
         <h2>把下一张截图<br>留在屏幕上。</h2>
       </div>
-      <p>macOS 1.5.0 已发布；Windows 版为 Beta。两个平台都开源，无需账户。</p>
+      <p>macOS 1.6.0 已发布；Windows 版为 Beta。两个平台都开源，无需账户。</p>
     </div>
     <div class="container platforms">
       <article class="platform-card">
-        <div class="platform-top"><span class="platform-os">macOS</span><span class="platform-version">1.5.0</span></div>
+        <div class="platform-top"><span class="platform-os">macOS</span><span class="platform-version">1.6.0</span></div>
         <p>macOS 14+ · Apple Silicon · 原生 AppKit</p>
         <div class="platform-actions">
-          <a class="btn-primary" href="https://github.com/xincxiong/PinShot/releases/download/v1.5.0/PinShot-1.5.0-macOS-arm64.dmg">下载 DMG <span aria-hidden="true">↓</span></a>
-          <a class="btn-outline" href="https://github.com/xincxiong/PinShot/releases/download/v1.5.0/PinShot-1.5.0-macOS-arm64.zip">ZIP</a>
+          <a class="btn-primary" href="https://github.com/xincxiong/PinShot/releases/download/v1.6.0/PinShot-1.6.0-macOS-arm64.dmg">下载 DMG <span aria-hidden="true">↓</span></a>
+          <a class="btn-outline" href="https://github.com/xincxiong/PinShot/releases/download/v1.6.0/PinShot-1.6.0-macOS-arm64.zip">ZIP</a>
         </div>
-        <a class="platform-link" href="https://github.com/xincxiong/PinShot/releases/tag/v1.5.0" rel="noopener">版本说明与校验和 <span aria-hidden="true">↗</span></a>
+        <a class="platform-link" href="https://github.com/xincxiong/PinShot/releases/tag/v1.6.0" rel="noopener">版本说明与校验和 <span aria-hidden="true">↗</span></a>
       </article>
       <article class="platform-card platform-beta">
-        <div class="platform-top"><span class="platform-os">Windows</span><span class="platform-version">1.2.0 · Beta</span></div>
+        <div class="platform-top"><span class="platform-os">Windows</span><span class="platform-version">1.3.0 · Beta</span></div>
         <p>Windows 10/11 x64 · Electron 便携版</p>
         <div class="platform-actions">
-          <a class="btn-outline" href="https://github.com/xincxiong/PinShot/releases/download/v1.5.0/PinShot-1.2.0-windows-x64.zip">下载 ZIP <span aria-hidden="true">↓</span></a>
+          <a class="btn-outline" href="https://github.com/xincxiong/PinShot/releases/download/v1.6.0/PinShot-1.3.0-windows-x64.zip">下载 ZIP <span aria-hidden="true">↓</span></a>
         </div>
-        <a class="platform-link" href="https://github.com/xincxiong/PinShot/releases/tag/v1.5.0" rel="noopener">Windows Beta 说明 <span aria-hidden="true">↗</span></a>
+        <a class="platform-link" href="https://github.com/xincxiong/PinShot/releases/tag/v1.6.0" rel="noopener">Windows Beta 说明 <span aria-hidden="true">↗</span></a>
       </article>
     </div>
     <div class="container download-foot">
-      <span>v1.5.0 · MIT 开源</span>
+      <span>v1.6.0 · MIT 开源</span>
       <span>首次打开 macOS 版需右键 → 打开；Windows 需 SmartScreen 允许。</span>
     </div>
   </section>

@@ -1,21 +1,21 @@
-<img src="docs/images/app-icon.png" width="88" height="88" alt="PinShot 动漫熊猫图标">
+<img src="docs/images/app-icon.png" width="88" height="88" alt="PinShot 熊猫抱着截图卡的图标">
 
 # PinShot · 截图与贴图
 
 把截图钉在屏幕上，方便对照文档、设计稿或聊天记录。框选后可以添加标注，按 Enter 完成贴图。鼠标移开时，置顶贴图可以自动淡出，移回即可恢复。
 
-[官网](https://xincxiong.github.io/PinShot/) · [v1.5.0 发布说明](https://github.com/xincxiong/PinShot/releases/tag/v1.5.0) · [MIT 许可证](LICENSE)
+[官网](https://xincxiong.github.io/PinShot/) · [v1.6.0 发布说明](https://github.com/xincxiong/PinShot/releases/tag/v1.6.0) · [MIT 许可证](LICENSE)
 
 | 平台 | 下载 | 默认截图贴图快捷键 |
 | --- | --- | --- |
-| macOS 14+ · Apple Silicon | [1.5.0 DMG](https://github.com/xincxiong/PinShot/releases/download/v1.5.0/PinShot-1.5.0-macOS-arm64.dmg) · [ZIP](https://github.com/xincxiong/PinShot/releases/download/v1.5.0/PinShot-1.5.0-macOS-arm64.zip) | `⇧⌘2` |
-| Windows 10/11 · x64 | [1.2.0 Beta 便携 ZIP](https://github.com/xincxiong/PinShot/releases/download/v1.5.0/PinShot-1.2.0-windows-x64.zip) | `Ctrl+Shift+2` |
+| macOS 14+ · Apple Silicon | [1.6.0 DMG](https://github.com/xincxiong/PinShot/releases/download/v1.6.0/PinShot-1.6.0-macOS-arm64.dmg) · [ZIP](https://github.com/xincxiong/PinShot/releases/download/v1.6.0/PinShot-1.6.0-macOS-arm64.zip) | `⇧⌘2` |
+| Windows 10/11 · x64 | [1.3.0 Beta 便携 ZIP](https://github.com/xincxiong/PinShot/releases/download/v1.6.0/PinShot-1.3.0-windows-x64.zip) | `Ctrl+Shift+2` |
 
 macOS 版常驻菜单栏，支持 OCR、滚动截图和 GIF 录制。Windows Beta 常驻系统托盘，支持区域截图、标注、剪贴板贴图和自动隐藏。[Windows 功能与快捷键](windows/README.md)
 
 ## 新版设置
 
-打开「截图」可以查看全局快捷键。打开「贴图」可以并排预览正常显示和淡出后的效果，再决定可见度。两端均支持浅色与深色外观，下图来自 Windows 1.2.0 Beta 设置界面。
+打开「截图」可以查看全局快捷键。打开「贴图」可以并排预览正常显示和淡出后的效果，再决定可见度。两端均支持浅色与深色外观，下图来自 Windows 1.3.0 Beta 设置界面。
 
 | 截图快捷键 · 浅色 | 贴图淡出预览 · 深色 |
 | --- | --- |
@@ -107,7 +107,7 @@ make install      # 安装到 ~/Applications（之后 open ~/Applications/PinSho
 - **启动与权限**：登录时自动启动、屏幕录制权限状态与一键跳转 / 重新检查、恢复默认设置
 - **关于**：版本和常用快捷键
 
-所有开关、滑杆、按钮都是自绘控件，深浅色一致；窗口只保留关闭按钮，可拖动空白处移动。
+设置窗口使用 macOS 原生开关和滑杆，随系统切换外观。拖动窗口空白处即可移动。
 
 ## 权限说明
 

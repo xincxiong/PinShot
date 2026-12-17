@@ -38,20 +38,20 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     private var copyHotKeyRow: HotKeyRowView!
 
     // MARK: 贴图页
-    private let autoHideSwitch = PinSwitch()
-    private let hideEntirelySwitch = PinSwitch()
-    private let clickThroughSwitch = PinSwitch()
-    private let borderSwitch = PinSwitch()
-    private let shadowSwitch = PinSwitch()
-    private let desktopPlacementSwitch = PinSwitch()
-    private let delaySlider = PinSlider()
-    private let ghostSlider = PinSlider()
+    private let autoHideSwitch = NSSwitch()
+    private let hideEntirelySwitch = NSSwitch()
+    private let clickThroughSwitch = NSSwitch()
+    private let borderSwitch = NSSwitch()
+    private let shadowSwitch = NSSwitch()
+    private let desktopPlacementSwitch = NSSwitch()
+    private let delaySlider = NSSlider()
+    private let ghostSlider = NSSlider()
     private let delayValueLabel = PSTheme.label("", font: PSTheme.mono(11), color: PSTheme.textPrimary, alignment: .center)
     private let ghostValueLabel = PSTheme.label("", font: PSTheme.mono(11), color: PSTheme.textPrimary, alignment: .center)
     private let pinPreview = PinPreviewView()
 
     // MARK: 启动与权限页
-    private let launchAtLoginSwitch = PinSwitch()
+    private let launchAtLoginSwitch = NSSwitch()
     private var launchPermissionRow: SettingsRowView!
     private let launchPermissionDot = PermissionDotView()
     private let openSettingsPrimaryButton = PinButton(title: "打开系统设置", style: .primary)
@@ -190,10 +190,11 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         resetDefaultsButton.action = #selector(resetDefaults(_:))
     }
 
-    private func configureSwitch(_ toggle: PinSwitch, label: String, action: Selector) {
+    private func configureSwitch(_ toggle: NSSwitch, label: String, action: Selector) {
         toggle.target = self
         toggle.action = action
-        toggle.setLabel(label)
+        toggle.setAccessibilityLabel(label)
+        toggle.translatesAutoresizingMaskIntoConstraints = false
         toggle.setContentHuggingPriority(.required, for: .horizontal)
     }
 
@@ -211,7 +212,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         rootView.heightAnchor.constraint(equalToConstant: PSTheme.settingsWindowSize.height).isActive = true
 
         sidebarView.material = .sidebar
-        sidebarView.blendingMode = .withinWindow
+        sidebarView.blendingMode = .behindWindow
         sidebarView.translatesAutoresizingMaskIntoConstraints = false
         contentHost.translatesAutoresizingMaskIntoConstraints = false
         rootView.addSubview(sidebarView)
@@ -436,10 +437,12 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     private func makeSliderRow(
         title: String,
         subtitle: String,
-        slider: PinSlider,
+        slider: NSSlider,
         valueLabel: NSTextField
     ) -> SettingsRowView {
         let row = SettingsRowView(title: title, subtitle: subtitle)
+        slider.isContinuous = true
+        slider.translatesAutoresizingMaskIntoConstraints = false
         slider.widthAnchor.constraint(equalToConstant: 186).isActive = true
         row.trailingWidthHint = 242
         row.setTrailing([horizontalStack([slider, valueLabel])])
@@ -501,15 +504,21 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
             ("pencil", "添加标注", "用箭头、矩形或高亮标记"),
             ("return", "确认结果", "按 Enter 贴图或复制")
         ]
-        let rows = steps.map { symbol, title, hint in
-            let row = horizontalStack([
-                PSTheme.makeIconBadge(symbol: symbol, tint: PSTheme.accentText, size: 26),
-                PSTheme.rowTitle(title), NSView(), PSTheme.rowSubtitle(hint)
+        let tiles = steps.map { symbol, title, hint in
+            let tile = NSStackView(views: [
+                PSTheme.makeIconBadge(symbol: symbol, tint: PSTheme.accentText, size: 30),
+                PSTheme.rowTitle(title), PSTheme.rowSubtitle(hint)
             ])
-            row.heightAnchor.constraint(equalToConstant: 42).isActive = true
-            return row
+            tile.orientation = .vertical
+            tile.alignment = .leading
+            tile.spacing = 4
+            tile.setCustomSpacing(8, after: tile.arrangedSubviews[0])
+            return tile
         }
-        return makeCard(title: ("list.bullet", "截图流程"), rows: rows)
+        let strip = horizontalStack(tiles)
+        strip.distribution = .fillEqually
+        strip.edgeInsets = NSEdgeInsets(top: 10, left: 0, bottom: 10, right: 0)
+        return makeCard(title: ("list.bullet", "截图流程"), rows: [strip])
     }
 
     private func pinCards() -> [NSView] {
@@ -664,20 +673,20 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         if let row = pinHotKeyRow, !row.isRecording { row.refresh(combo: settings.capturePinHotKey) }
         if let row = copyHotKeyRow, !row.isRecording { row.refresh(combo: settings.captureCopyHotKey) }
 
-        autoHideSwitch.setOn(settings.autoHideEnabled, animated: false)
-        hideEntirelySwitch.setOn(settings.hideEntirely, animated: false)
-        clickThroughSwitch.setOn(settings.clickThroughWhenHidden, animated: false)
+        autoHideSwitch.state = settings.autoHideEnabled ? .on : .off
+        hideEntirelySwitch.state = settings.hideEntirely ? .on : .off
+        clickThroughSwitch.state = settings.clickThroughWhenHidden ? .on : .off
 
         delaySlider.doubleValue = settings.autoHideDelay
         delayValueLabel.stringValue = Self.delayText(settings.autoHideDelay)
         ghostSlider.doubleValue = Double(settings.ghostAlpha)
         ghostValueLabel.stringValue = Self.percentText(settings.ghostAlpha)
 
-        borderSwitch.setOn(settings.showPinBorder, animated: false)
-        shadowSwitch.setOn(settings.showPinShadow, animated: false)
-        desktopPlacementSwitch.setOn(settings.defaultPinDesktop, animated: false)
+        borderSwitch.state = settings.showPinBorder ? .on : .off
+        shadowSwitch.state = settings.showPinShadow ? .on : .off
+        desktopPlacementSwitch.state = settings.defaultPinDesktop ? .on : .off
 
-        launchAtLoginSwitch.setOn(LaunchAtLogin.isEnabled, animated: false)
+        launchAtLoginSwitch.state = LaunchAtLogin.isEnabled ? .on : .off
 
         aboutPinKeycap.setText(settings.capturePinHotKey.display)
         aboutCopyKeycap.setText(settings.captureCopyHotKey.display)
@@ -699,11 +708,11 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     }
 
     private func updateDependentControls() {
-        let autoHide = autoHideSwitch.isOn
+        let autoHide = autoHideSwitch.state == .on
         hideEntirelySwitch.isEnabled = autoHide
         clickThroughSwitch.isEnabled = autoHide
         delaySlider.isEnabled = autoHide
-        ghostSlider.isEnabled = autoHide && !hideEntirelySwitch.isOn
+        ghostSlider.isEnabled = autoHide && hideEntirelySwitch.state != .on
         delayValueLabel.textColor = autoHide ? PSTheme.textPrimary : PSTheme.textTertiary
         ghostValueLabel.textColor = ghostSlider.isEnabled ? PSTheme.textPrimary : PSTheme.textTertiary
         updatePinPreview()
@@ -711,11 +720,11 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
 
     private func updatePinPreview() {
         pinPreview.update(
-            autoHide: autoHideSwitch.isOn,
-            hideEntirely: hideEntirelySwitch.isOn,
+            autoHide: autoHideSwitch.state == .on,
+            hideEntirely: hideEntirelySwitch.state == .on,
             opacity: settings.ghostAlpha,
-            showBorder: borderSwitch.isOn,
-            showShadow: shadowSwitch.isOn
+            showBorder: borderSwitch.state == .on,
+            showShadow: shadowSwitch.state == .on
         )
     }
 
@@ -728,55 +737,55 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
 
     // MARK: - 控件动作
 
-    @objc private func autoHideToggled(_ sender: PinSwitch) {
-        applySettingsChange { settings.autoHideEnabled = sender.isOn }
+    @objc private func autoHideToggled(_ sender: NSSwitch) {
+        applySettingsChange { settings.autoHideEnabled = sender.state == .on }
         updateDependentControls()
     }
 
-    @objc private func hideEntirelyToggled(_ sender: PinSwitch) {
-        applySettingsChange { settings.hideEntirely = sender.isOn }
+    @objc private func hideEntirelyToggled(_ sender: NSSwitch) {
+        applySettingsChange { settings.hideEntirely = sender.state == .on }
         updateDependentControls()
     }
 
-    @objc private func clickThroughToggled(_ sender: PinSwitch) {
-        applySettingsChange { settings.clickThroughWhenHidden = sender.isOn }
+    @objc private func clickThroughToggled(_ sender: NSSwitch) {
+        applySettingsChange { settings.clickThroughWhenHidden = sender.state == .on }
     }
 
-    @objc private func borderToggled(_ sender: PinSwitch) {
-        applySettingsChange { settings.showPinBorder = sender.isOn }
+    @objc private func borderToggled(_ sender: NSSwitch) {
+        applySettingsChange { settings.showPinBorder = sender.state == .on }
         updatePinPreview()
     }
 
-    @objc private func shadowToggled(_ sender: PinSwitch) {
-        applySettingsChange { settings.showPinShadow = sender.isOn }
+    @objc private func shadowToggled(_ sender: NSSwitch) {
+        applySettingsChange { settings.showPinShadow = sender.state == .on }
         updatePinPreview()
     }
 
-    @objc private func desktopPlacementToggled(_ sender: PinSwitch) {
-        applySettingsChange { settings.defaultPinDesktop = sender.isOn }
+    @objc private func desktopPlacementToggled(_ sender: NSSwitch) {
+        applySettingsChange { settings.defaultPinDesktop = sender.state == .on }
     }
 
-    @objc private func delaySliderChanged(_ sender: PinSlider) {
+    @objc private func delaySliderChanged(_ sender: NSSlider) {
         let value = (sender.doubleValue * 10).rounded() / 10
         applySettingsChange { settings.autoHideDelay = value }
         delayValueLabel.stringValue = Self.delayText(value)
     }
 
-    @objc private func ghostSliderChanged(_ sender: PinSlider) {
+    @objc private func ghostSliderChanged(_ sender: NSSlider) {
         let value = (sender.doubleValue * 100).rounded() / 100
         applySettingsChange { settings.ghostAlpha = CGFloat(value) }
         ghostValueLabel.stringValue = Self.percentText(CGFloat(value))
         updatePinPreview()
     }
 
-    @objc private func launchAtLoginToggled(_ sender: PinSwitch) {
-        let desired = sender.isOn
+    @objc private func launchAtLoginToggled(_ sender: NSSwitch) {
+        let desired = sender.state == .on
         guard LaunchAtLogin.setEnabled(desired) else {
-            sender.setOn(!desired, animated: true)
+            sender.state = desired ? .off : .on
             presentLaunchAtLoginFailure(desired: desired)
             return
         }
-        sender.setOn(LaunchAtLogin.isEnabled, animated: true)
+        sender.state = LaunchAtLogin.isEnabled ? .on : .off
     }
 
     // MARK: - 快捷键
